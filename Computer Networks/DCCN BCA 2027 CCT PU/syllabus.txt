@@ -1,0 +1,549 @@
+
+=====================
+=====================
+Page 119
+=====================
+=====================
+
+
+
+
+
+============================================================
+              POKHARA UNIVERSITY
+         FACULTY OF SCIENCE AND TECHNOLOGY
+============================================================
+
+Course Code       : CMP 336
+Course Title      : Data Communication and Computer Networks
+Credits           : 3
+Full Marks        : 100
+Pass Marks        : 45
+Nature of Course  : Theory / Practical
+Total Lectures    : 48 Hours
+Lecture Structure : (3-0-2)
+
+Level             : Bachelor
+Year              : III
+Semester          : V
+Program           : Bachelor of Computer Application (BCA)
+
+
+============================================================
+1. COURSE DESCRIPTION
+============================================================
+
+This course is designed to provide students with the
+fundamental concepts of data communication and the
+architecture, protocols, and technologies that underpin
+modern computer networks.
+
+It covers the principles of digital communication, network
+models, transmission media, and network devices, focusing
+on the OSI and TCP/IP models.
+
+Students will explore key topics such as LANs, WANs, IP
+addressing, routing, switching, and network security.
+
+Through practical exercises and simulations, the course
+aims to equip students with the skills to design, implement,
+and manage robust and efficient computer networks,
+preparing them for careers in network administration and
+IT infrastructure management.
+
+
+============================================================
+2. GENERAL OBJECTIVES
+============================================================
+
+The general objectives of this course are as follows:
+
+[1] To equip students with in-depth insights into the basic
+    principles of data communication and networking,
+    including architecture, protocols, and services.
+
+[2] To build a strong grasp of essential concepts focusing
+    on the OSI and TCP/IP models.
+
+[3] To develop hands-on abilities in configuring and
+    managing network and intermediate devices such as
+    routers and switches.
+
+[4] To equip students with knowledge of IP addressing
+    schemes, subnetting, and the implementation of
+    routing protocols.
+
+
+============================================================
+3. METHODS OF INSTRUCTIONS
+============================================================
+
+[1] Lecture
+[2] Discussion
+[3] Readings
+[4] Practical Works
+[5] Case Studies
+[6] Project Works
+
+
+============================================================
+4. COURSE CONTENTS
+============================================================
+
+
+------------------------------------------------------------
+UNIT 1: DATA COMMUNICATIONS
+Total Hours: 8 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Familiarize students with the basic concept of Data
+  Communications, data transmission techniques and
+  impairments, with performance parameters and related
+  theorems.
+
+Contents:
+
+1.1  Definition, Components of Data Communication
+
+1.2  Data Transmission Modes:
+     - Simplex
+     - Half-Duplex
+     - Full-Duplex
+
+1.3  Data Representation:
+     - Analog
+     - Digital
+
+1.4  Analog and Digital Transmission
+
+1.5  Serial and Parallel Communication
+
+1.6  Asynchronous and Synchronous Transmission
+
+1.7  Transmission Impairments
+
+1.8  Performance Parameters:
+     - Bandwidth
+     - Throughput
+     - Baud Rate
+     - Jitter
+
+1.9  Nyquist and Shannon Capacity Theorem
+
+1.10 Digital Transmission Techniques
+
+
+------------------------------------------------------------
+UNIT 2: MULTIPLEXING AND SWITCHING
+Total Hours: 4 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Explore the various types of multiplexing and switching
+  techniques, and their usage in data communication.
+
+Contents:
+
+2.1  Multiplexing and Its Types:
+     - FDM (Frequency Division Multiplexing)
+     - TDM (Time Division Multiplexing)
+     - WDM (Wavelength Division Multiplexing)
+
+2.2  Switching and Its Types:
+     - Circuit Switching
+     - Packet Switching
+     - Message Switching
+
+
+------------------------------------------------------------
+UNIT 3: REFERENCE MODEL
+Total Hours: 6 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Elaborate the concept of Protocol, Protocol architecture
+  along with OSI, TCP/IP and Internet Protocol Stack.
+
+Contents:
+
+3.1  Protocols and Layered Architecture
+
+3.2  OSI Reference Model and Functions
+
+3.3  TCP/IP Protocol
+
+3.4  Cross Layers
+
+3.5  Devices in Different Layers
+
+3.6  Software Defined Networks (SDN)
+
+
+------------------------------------------------------------
+UNIT 4: PHYSICAL LAYER DESIGN ISSUES
+Total Hours: 4 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Analyze different transmission media, including both
+  guided and unguided methods, and explore the standards
+  for twisted pair cabling, labeling, and testing.
+
+Contents:
+
+4.1  Network Topologies
+
+4.2  Transmission Medium
+
+4.2.1 Guided Transmission Media:
+      - Twisted Pair Cable
+      - Coaxial Cable
+      - Optical Fiber
+
+4.2.2 Unguided Transmission Media:
+      - Bluetooth
+      - Wi-Fi
+      - Cellular
+      - Radio Wave
+      - Microwave
+      - Satellite
+
+4.3  Twisted Pair Cabling, Labeling and Testing Standards
+
+
+------------------------------------------------------------
+UNIT 5: DATA LINK LAYER DESIGN ISSUES
+Total Hours: 6 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Explore basics of error detection and correction
+  techniques with data link layer protocols.
+
+Contents:
+
+5.1  Framing
+
+5.2  Error Detection:
+     - Parity
+     - Checksum
+     - CRC (Cyclic Redundancy Check)
+
+5.3  Error Correction:
+     - FEC (Forward Error Correction)
+     - ARQ (Automatic Repeat Request)
+
+5.4  Flow Control Protocols:
+     - Stop and Wait
+     - Go-Back-N
+     - Selective Repeat
+
+5.5  Data Link Layer Protocols:
+     - ATM
+     - HDLC
+     - PPP
+
+
+------------------------------------------------------------
+UNIT 6: NETWORK LAYER DESIGN ISSUES
+Total Hours: 8 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Gain understanding of network layer design, focusing
+  on logical addressing, subnetting, routing protocols,
+  and the transition from IPv4 to IPv6, including
+  migration strategies and the role of Network Address
+  Translation (NAT) in modern networks.
+
+Contents:
+
+6.1  Logical Addressing:
+     - IPv4
+     - IPv6
+
+6.2  Subnetting and Prefix Delegation
+
+6.3  Routing Protocols:
+     - Static Routing
+     - RIP
+     - EIGRP
+     - OSPF
+
+6.4  IPv4 Frame Format
+
+6.5  IPv6 Frame Format
+
+6.6  IPv6 Migration Strategies
+
+6.7  Network Address Translation (NAT)
+
+
+------------------------------------------------------------
+UNIT 7: TRANSPORT AND APPLICATION LAYER
+Total Hours: 6 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Explore the transport and application layer protocols
+  and processes.
+
+Contents:
+
+7.1  Process to Process Communication
+
+7.2  TCP, UDP and Sockets
+
+7.3  Three Way Handshake
+
+7.4  Client Server Computing Model
+
+7.5  Application Layer Protocols:
+     - DNS
+     - DHCP
+     - HTTP
+     - SMTP
+     - POP
+     - IMAP
+
+7.6  Congestion Control Approaches
+
+
+------------------------------------------------------------
+UNIT 8: NETWORK MANAGEMENT AND SECURITY
+Total Hours: 6 Hours
+------------------------------------------------------------
+
+Specific Objective:
+- Delve into cryptographic techniques, the functionality
+  of VPNs and firewalls necessary for network management
+  and security.
+
+Contents:
+
+8.1  Network Management
+
+8.2  Infrastructure of Network Management, FCAPS
+
+8.3  Cryptography:
+     - Symmetric Cryptography
+     - Asymmetric Cryptography
+
+8.4  Virtual Private Networks (VPN)
+
+8.5  Firewalls
+
+8.6  Layered Approach of Network Security
+
+
+============================================================
+5. LIST OF PRACTICAL
+============================================================
+
+SN    PRACTICAL WORKS
+------------------------------------------------------------
+
+01.   Network Cabling:
+      - Crossover Cable
+      - Straight Through Cable
+
+02.   Configure IP Addresses and Subnetworks
+
+03.   Basic Network Commands:
+      - ipconfig
+      - ping
+      - netstat
+      - arp
+      - tracert
+      - telnet
+      - nslookup
+
+04.   Network Design and Visualization in Simulation
+      Software
+
+05.   Enterprise LAN Architecture, DNS and VLAN
+
+06.   Deployment of Routing Protocols:
+      - Static Routing
+      - RIP
+      - EIGRP
+      - OSPF
+      - NAT
+
+07.   Deployment of Virtual Private Networks (VPN)
+
+08.   Analyzing Network Traffic Using Wireshark
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+============================================================
+6. EVALUATION SYSTEM AND STUDENTS' RESPONSIBILITIES
+============================================================
+
+
+------------------------------------------------------------
+6.1 EVALUATION SYSTEM
+------------------------------------------------------------
+
+In addition to the formal examinations conducted by the
+Office of the Controller of Examination of Pokhara
+University, the internal evaluation of a student may
+consist of class attendance, class participation, quizzes,
+assignments, presentations, written exams, etc.
+
+
+A. INTERNAL EVALUATION
+------------------------------------------------------------
+
+THEORY: 30 MARKS
+
+SN    Evaluation Components             Weight
+------------------------------------------------------------
+01.   Attendance / Class Participation  10%
+02.   Assignments                       20%
+03.   Project Work / Presentations      10%
+04.   Term Exam                         60%
+------------------------------------------------------------
+
+Total Theory Internal Marks             30
+
+
+PRACTICAL: 20 MARKS
+
+SN    Evaluation Components             Weight
+------------------------------------------------------------
+01.   Attendance and Lab Participation  10%
+02.   Lab Report                        20%
+03.   Lab Examination                   40%
+04.   Viva Examination                  30%
+------------------------------------------------------------
+
+Total Practical Internal Marks          20
+
+
+B. EXTERNAL EVALUATION
+------------------------------------------------------------
+
+SN    Examination                       Marks
+------------------------------------------------------------
+01.   Semester End Examination (Theory) 50
+------------------------------------------------------------
+
+Total External Marks                    50
+
+
+C. FINAL MARKS DISTRIBUTION
+------------------------------------------------------------
+
+Theory Internal Evaluation              30 Marks
+Practical Internal Evaluation            20 Marks
+Semester End Examination                 50 Marks
+------------------------------------------------------------
+TOTAL FULL MARKS                        100 Marks
+------------------------------------------------------------
+
+Full Marks = 50 + 50 = 100
+
+
+------------------------------------------------------------
+6.2 STUDENTS' RESPONSIBILITIES
+------------------------------------------------------------
+
+[1] Each student must secure at least 45% marks
+    separately in internal assessment and practical
+    evaluation.
+
+[2] Students must maintain at least 80% attendance
+    in the class.
+
+[3] Students must fulfill these requirements to appear
+    in the Semester End Examination.
+
+[4] Failing to get the required score or attendance
+    will result in NOT QUALIFIED (NQ) status to appear
+    for the Semester-End Examinations.
+
+[5] Students are advised to attend all the classes,
+    formal examinations, tests, etc.
+
+[6] Students must complete all assignments within the
+    specified time period.
+
+[7] Students are required to complete all the
+    requirements defined for the completion of the course.
+
+
+============================================================
+7. PRESCRIBED BOOKS AND REFERENCES
+============================================================
+
+
+------------------------------------------------------------
+A. TEXT BOOKS
+------------------------------------------------------------
+
+1. B.A. Forouzan,
+   Data Communications and Networking,
+   5th Edition,
+   McGraw-Hill Education, 2012.
+
+
+------------------------------------------------------------
+B. REFERENCES
+------------------------------------------------------------
+
+1. J. F. Kurose and K. W. Ross,
+   Computer Networking: A Top-Down Approach,
+   7th Edition,
+   Pearson, 2017.
+
+2. A.S. Tanenbaum and D. J. Wetherall,
+   Computer Networks,
+   5th Edition,
+   Pearson, 2010.
+
+3. W. R. Stevens,
+   TCP/IP Illustrated, Volume 1: The Protocols,
+   1st Edition,
+   Addison-Wesley Professional, 1994.
+
+4. T. Lammle,
+   CCNA Routing and Switching Study Guide,
+   2nd Edition,
+   Sybex, 2016.
+
+5. Lowe,
+   Networking All-in-One For Dummies,
+   8th Edition,
+   Wiley, 2018.
+
+
+============================================================
+                 END OF SYLLABUS
+============================================================
+
+COURSE CODE : CMP 336
+COURSE NAME : DATA COMMUNICATION AND COMPUTER NETWORKS
+UNIVERSITY  : POKHARA UNIVERSITY
+PROGRAM     : BACHELOR OF COMPUTER APPLICATION (BCA)
+
+============================================================
