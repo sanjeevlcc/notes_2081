@@ -1,0 +1,177 @@
+
+
+++++++++++++++++++++++++
+sample 8 bit additions 
+++++++++++++++++++++++++
+
+mvi a,05
+mvi b,01
+add b
+mov d,b
+hlt
+
+
+
+
+        Line No.  Memory Address  Machine Codes  Source
+        -------------------------------------------------------------
+        1         0x0             3E 05          mvi a,05
+        2         0x2             06 01          mvi b,01
+        3         0x4             80             add b
+        4         0x5             50             mov d,b
+        5         0x6             76             hlt
+        6                                        
+
+
+
+
+++++++++++++++++++++++++
+sample 8 bit subtractions 
+++++++++++++++++++++++++
+
+
+mvi a,05
+mvi b,01
+sub b
+mov d,b
+hlt
+
+
+        Line No.  Memory Address  Machine Codes  Source
+        -------------------------------------------------------------
+        1         0x0             3E 05          mvi a,05
+        2         0x2             06 01          mvi b,01
+        3         0x4             90             sub b
+        4         0x5             50             mov d,b
+        5         0x6             76             hlt
+        6                                        
+        
+
+
+
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++
+8085 ROTATE INSTRUCTIONS
+++++++++++++++++++++++++++++++++++++
+
+
+* Operates ONLY on Accumulator (A)
+* Size: 1 Byte | Addressing: Implied
+* Timing: 1 Machine Cycle (4 T-States)
+* Flags Affected: ONLY Carry (CY)
+
+----------------------------------------
+1. RLC (Rotate Accumulator Left)
+   - Opcode: 07H
+   - Action: 8-bit left shift. D7 goes to both D0 and CY.
+   - Logic : D(n+1) <- Dn | D0 <- D7 | CY <- D7
+
+2. RAL (Rotate Left through Carry)
+   - Opcode: 17H
+   - Action: 9-bit left shift. D7 goes to CY; old CY goes to D0.
+   - Logic : D(n+1) <- Dn | CY <- D7 | D0 <- CY
+
+3. RRC (Rotate Accumulator Right)
+   - Opcode: 0FH
+   - Action: 8-bit right shift. D0 goes to both D7 and CY.
+   - Logic : Dn <- D(n+1) | D7 <- D0 | CY <- D0
+
+4. RAR (Rotate Right through Carry)
+   - Opcode: 1FH
+   - Action: 9-bit right shift. D0 goes to CY; old CY goes to D7.
+   - Logic : Dn <- D(n+1) | CY <- D0 | D7 <- CY
+
+
+
+
+----------------------------------------
+TIP: Use RAL/RAR (with CY=0) to multiply/divide by 2.
+========================================
+
+
+
+
+
+
+========================================
+8085 ROTATE EXAMPLES (WITH A = 05H)
+========================================
+Initial State: A = 05H (0000 0101), CY = 0
+
+1. RLC (Rotate Left)
+   MVI A, 05H    ; A = 0000 0101, CY = 0
+   RLC           ; A = 0000 1010 (0AH), CY = 0
+   HLT
+
+
+
+
+        Line No.  Memory Address  Machine Codes  Source
+        -------------------------------------------------------------
+        1         0x0             3E 05            MVI A, 05H    ; A = 0000 0101, CY = 0
+        2         0x2             07                RLC           ; A = 0000 1010 (0AH), CY = 0
+        3         0x3             76                HLT
+
+
+
+2. RAL (Rotate Left through Carry)
+   STC           ; Set CY = 1 (for demo)
+   MVI A, 05H    ; A = 0000 0101, CY = 1
+   RAL           ; A = 0000 1011 (0BH), CY = 0
+   HLT
+
+
+        Line No.  Memory Address  Machine Codes  Source
+        -------------------------------------------------------------
+        1         0x0             3E 05            MVI A, 05H    ; A = 0000 0101, CY = 0
+        2         0x2             07                RLC           ; A = 0000 1010 (0AH), CY = 0
+        3         0x3             76                HLT
+        
+
+
+
+
+
+3. RRC (Rotate Right)
+   MVI A, 05H    ; A = 0000 0101, CY = 0
+   RRC           ; A = 1000 0010 (82H), CY = 1
+   HLT
+
+
+        Line No.  Memory Address  Machine Codes  Source
+        -------------------------------------------------------------
+        1         0x0             3E 05             MVI A, 05H    ; A = 0000 0101, CY = 0
+        2         0x2             0F                RRC           ; A = 1000 0010 (82H), CY = 1
+        3         0x3             76                HLT
+
+
+
+
+
+4. RAR (Rotate Right through Carry)
+   STC           ; Set CY = 1 (for demo)
+   MVI A, 05H    ; A = 0000 0101, CY = 1
+   RAR           ; A = 1000 0010 (82H), CY = 1
+   HLT
+
+          Line No.  Memory Address  Machine Codes  Source
+          -------------------------------------------------------------
+          1         0x0             37                STC           ; Set CY = 1 (for demo)
+          2         0x1             3E 05             MVI A, 05H    ; A = 0000 0101, CY = 1
+          3         0x3             1F                RAR           ; A = 1000 0010 (82H), CY = 1
+          4         0x4             76                HLT
+          
+
+
+
+========================================
+
+
+
+
+
+
