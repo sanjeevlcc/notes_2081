@@ -1,0 +1,362 @@
+
+
+
+*************************************************************************************
+*************************************************************************************
+*************************************************************************************
+
+================================================================================
+QUESTION:
+================================================================================
+You are given the base network IP address 192.168.20.0/24. Perform VLSM and CIDR 
+subnetting for the following four departments arranged in ascending order of 
+their host requirements:
+  - BPharm : 8 hosts
+  - BCA    : 22 hosts
+  - BCSIT  : 55 hosts
+  - BBA    : 55 hosts
+
+Using simple math (without binary bit calculations), determine the Block Size, 
+CIDR notation, Subnet Mask, Network ID, Default Gateway, Usable IP Range, 
+Broadcast ID, Total Usable IPs, and Unusable IPs for each department.
+
+================================================================================
+ANSWER:
+================================================================================
+
+SIMPLE MATH FORMULAS:
+* Block Size   = Smallest power of 2 (16, 32, 64, 128) that fits (Hosts + 2)
+* Subnet Mask  = 256 - Block Size (in the last octet)
+* Broadcast ID = Network ID + Block Size - 1
+* Gateway      = Network ID + 1 (First Usable IP)
+* Usable IPs   = Block Size - 2
+* Unusable IPs = 2 (Network ID and Broadcast ID)
+
+--------------------------------------------------------------------------------
+
+1. DEPARTMENT: BPHARM (8 Hosts Needed)
+--------------------------------------------------------------------------------
+   * Block Size       : 16                (8 + 2 = 10 -> next power of 2 is 16)
+   * CIDR Notation    : /28
+   * Subnet Mask      : 255.255.255.240   (256 - 16 = 240)
+   * Network ID       : 192.168.20.0      (Unusable)
+   * Default Gateway  : 192.168.20.1      (First Usable IP)
+   * Usable IP Range  : 192.168.20.2  to  192.168.20.14
+   * Broadcast ID     : 192.168.20.15     (Unusable | 0 + 16 - 1 = 15)
+   * Total Usable IPs : 14                (16 - 2 = 14)
+   * Unusable IPs     : 2                 (192.168.20.0 and 192.168.20.15)
+
+2. DEPARTMENT: BCA (22 Hosts Needed)
+--------------------------------------------------------------------------------
+   * Block Size       : 32                (22 + 2 = 24 -> next power of 2 is 32)
+   * CIDR Notation    : /27
+   * Subnet Mask      : 255.255.255.224   (256 - 32 = 224)
+   * Network ID       : 192.168.20.32     (Unusable | Next multiple of 32)
+   * Default Gateway  : 192.168.20.33     (First Usable IP)
+   * Usable IP Range  : 192.168.20.34  to  192.168.20.62
+   * Broadcast ID     : 192.168.20.63     (Unusable | 32 + 32 - 1 = 63)
+   * Total Usable IPs : 30                (32 - 2 = 30)
+   * Unusable IPs     : 2                 (192.168.20.32 and 192.168.20.63)
+
+3. DEPARTMENT: BCSIT (55 Hosts Needed)
+--------------------------------------------------------------------------------
+   * Block Size       : 64                (55 + 2 = 57 -> next power of 2 is 64)
+   * CIDR Notation    : /26
+   * Subnet Mask      : 255.255.255.192   (256 - 64 = 192)
+   * Network ID       : 192.168.20.64     (Unusable | Next multiple of 64)
+   * Default Gateway  : 192.168.20.65     (First Usable IP)
+   * Usable IP Range  : 192.168.20.66  to  192.168.20.126
+   * Broadcast ID     : 192.168.20.127    (Unusable | 64 + 64 - 1 = 127)
+   * Total Usable IPs : 62                (64 - 2 = 62)
+   * Unusable IPs     : 2                 (192.168.20.64 and 192.168.20.127)
+
+4. DEPARTMENT: BBA (55 Hosts Needed)
+--------------------------------------------------------------------------------
+   * Block Size       : 64                (55 + 2 = 57 -> next power of 2 is 64)
+   * CIDR Notation    : /26
+   * Subnet Mask      : 255.255.255.192   (256 - 64 = 192)
+   * Network ID       : 192.168.20.128    (Unusable | Next multiple of 64)
+   * Default Gateway  : 192.168.20.129    (First Usable IP)
+   * Usable IP Range  : 192.168.20.130  to  192.168.20.190
+   * Broadcast ID     : 192.168.20.191    (Unusable | 128 + 64 - 1 = 191)
+   * Total Usable IPs : 62                (64 - 2 = 62)
+   * Unusable IPs     : 2                 (192.168.20.128 and 192.168.20.191)
+
+================================================================================
+SUMMARY TABLE
+================================================================================
+Dept    | Hosts | CIDR | Subnet Mask     | Network ID     | Broadcast ID
+--------+-------+------+-----------------+----------------+---------------
+BPharm  | 8     | /28  | 255.255.255.240 | 192.168.20.0   | 192.168.20.15
+BCA     | 22    | /27  | 255.255.255.224 | 192.168.20.32  | 192.168.20.63
+BCSIT   | 55    | /26  | 255.255.255.192 | 192.168.20.64  | 192.168.20.127
+BBA     | 55    | /26  | 255.255.255.192 | 192.168.20.128 | 192.168.20.191
+================================================================================
+
+
+*************************************************************************************
+*************************************************************************************
+*************************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*************************************************************************************
+*************************************************************************************
+*************************************************************************************
+
+================================================================================
+LAB CONFIGURATION GUIDE: MIKROTIK CHR & CISCO PACKET TRACER
+Base Network: 192.168.20.0/24 (VLSM Ascending Order)
+================================================================================
+
+INTERFACE MAPPING (USED IN BOTH MIKROTIK & CISCO):
+* BPharm (8 Hosts)  -> Port 1 (ether1 / Gig0/0/0) -> Gateway: 192.168.20.1/28
+* BCA    (22 Hosts) -> Port 2 (ether2 / Gig0/0/1) -> Gateway: 192.168.20.33/27
+* BCSIT  (55 Hosts) -> Port 3 (ether3 / Gig0/0/2) -> Gateway: 192.168.20.65/26
+* BBA    (55 Hosts) -> Port 4 (ether4 / Gig0/0/3) -> Gateway: 192.168.20.129/26
+
+(Note: If using a Cisco router with only 2 ports like Cisco 2911/4331, add a 
+NIM-ES2-4 module or use Router-on-a-Stick sub-interfaces.)
+
+
+================================================================================
+PART 1: MIKROTIK CHR (CLOUD HOSTED ROUTER) CONFIGURATION
+================================================================================
+
+STEP 1: ACCESS MIKROTIK TERMINAL
+--------------------------------------------------------------------------------
+1. Open WinBox (connect via MAC/IP) or open the Console in VirtualBox/VMware/EVE-NG.
+2. Default Login -> Username: admin | Password: (leave blank, press Enter).
+3. Click "New Terminal" on the left menu in WinBox.
+
+STEP 2: RENAME INTERFACES (OPTIONAL FOR CLARITY)
+--------------------------------------------------------------------------------
+/interface ethernet
+set [ find default-name=ether1 ] name=ether1-BPharm
+set [ find default-name=ether2 ] name=ether2-BCA
+set [ find default-name=ether3 ] name=ether3-BCSIT
+set [ find default-name=ether4 ] name=ether4-BBA
+
+STEP 3: ASSIGN GATEWAY IP ADDRESSES (CIDR FORMAT)
+--------------------------------------------------------------------------------
+/ip address
+add address=192.168.20.1/28 interface=ether1-BPharm comment="BPharm Gateway"
+add address=192.168.20.33/27 interface=ether2-BCA comment="BCA Gateway"
+add address=192.168.20.65/26 interface=ether3-BCSIT comment="BCSIT Gateway"
+add address=192.168.20.129/26 interface=ether4-BBA comment="BBA Gateway"
+
+STEP 4: SETUP DHCP SERVERS (AUTOMATIC IP FOR DEPARTMENT PCs)
+--------------------------------------------------------------------------------
+* Create IP Pools (Excludes Gateway, Network, and Broadcast IPs):
+/ip pool
+add name=pool-BPharm ranges=192.168.20.2-192.168.20.14
+add name=pool-BCA ranges=192.168.20.34-192.168.20.62
+add name=pool-BCSIT ranges=192.168.20.66-192.168.20.126
+add name=pool-BBA ranges=192.168.20.130-192.168.20.190
+
+* Create DHCP Servers:
+/ip dhcp-server
+add name=dhcp-BPharm interface=ether1-BPharm address-pool=pool-BPharm disabled=no
+add name=dhcp-BCA interface=ether2-BCA address-pool=pool-BCA disabled=no
+add name=dhcp-BCSIT interface=ether3-BCSIT address-pool=pool-BCSIT disabled=no
+add name=dhcp-BBA interface=ether4-BBA address-pool=pool-BBA disabled=no
+
+* Configure DHCP Networks (Gateway & DNS):
+/ip dhcp-server network
+add address=192.168.20.0/28 gateway=192.168.20.1 dns-server=8.8.8.8
+add address=192.168.20.32/27 gateway=192.168.20.33 dns-server=8.8.8.8
+add address=192.168.20.64/26 gateway=192.168.20.65 dns-server=8.8.8.8
+add address=192.168.20.128/26 gateway=192.168.20.129 dns-server=8.8.8.8
+
+STEP 5: VERIFY IN MIKROTIK
+--------------------------------------------------------------------------------
+/ip address print
+/ip route print
+(Note: MikroTik automatically enables Inter-VLAN/Inter-Subnet routing between 
+all directly connected interfaces. PCs in BPharm can now ping PCs in BBA.)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+================================================================================
+PART 2: CISCO ROUTER IN PACKET TRACER CONFIGURATION
+================================================================================
+
+STEP 1: PREPARE TOPOLOGY IN PACKET TRACER
+--------------------------------------------------------------------------------
+1. Drag a Router (e.g., 2911 or 4331) onto the workspace.
+   * Note: Cisco 2911 has 3 built-in GigabitEthernet ports (0/0, 0/1, 0/2). 
+     Turn off the router power switch, add an "HWIC-1GE-SFP" or "EHWIC-4ESG" 
+     module in the Physical tab for the 4th port, and turn power back ON.
+2. Connect 4 Switches (2960) to the 4 Router ports using Copper Straight-Through cables.
+3. Connect PCs to each Switch.
+
+STEP 2: ENTER ROUTER CLI & CONFIGURE INTERFACES
+--------------------------------------------------------------------------------
+Click Router -> CLI tab -> Type "no" if asked for initial configuration dialog.
+
+enable
+configure terminal
+hostname College-Router
+
+! --- 1. Configure BPharm (8 Hosts | /28 -> 255.255.255.240) ---
+interface GigabitEthernet0/0
+ description BPharm Department
+ ip address 192.168.20.1 255.255.255.240
+ no shutdown
+exit
+
+! --- 2. Configure BCA (22 Hosts | /27 -> 255.255.255.224) ---
+interface GigabitEthernet0/1
+ description BCA Department
+ ip address 192.168.20.33 255.255.255.224
+ no shutdown
+exit
+
+! --- 3. Configure BCSIT (55 Hosts | /26 -> 255.255.255.192) ---
+interface GigabitEthernet0/2
+ description BCSIT Department
+ ip address 192.168.20.65 255.255.255.192
+ no shutdown
+exit
+
+! --- 4. Configure BBA (55 Hosts | /26 -> 255.255.255.192) ---
+interface GigabitEthernet0/3/0
+ description BBA Department
+ ip address 192.168.20.129 255.255.255.192
+ no shutdown
+exit
+
+STEP 3: CONFIGURE DHCP POOLS ON CISCO ROUTER
+--------------------------------------------------------------------------------
+! --- Exclude Gateways so DHCP never assigns them to PCs ---
+ip dhcp excluded-address 192.168.20.1
+ip dhcp excluded-address 192.168.20.33
+ip dhcp excluded-address 192.168.20.65
+ip dhcp excluded-address 192.168.20.129
+
+! --- DHCP Pool 1: BPharm ---
+ip dhcp pool BPHARM_POOL
+ network 192.168.20.0 255.255.255.240
+ default-router 192.168.20.1
+ dns-server 8.8.8.8
+exit
+
+! --- DHCP Pool 2: BCA ---
+ip dhcp pool BCA_POOL
+ network 192.168.20.32 255.255.255.224
+ default-router 192.168.20.33
+ dns-server 8.8.8.8
+exit
+
+! --- DHCP Pool 3: BCSIT ---
+ip dhcp pool BCSIT_POOL
+ network 192.168.20.64 255.255.255.192
+ default-router 192.168.20.65
+ dns-server 8.8.8.8
+exit
+
+! --- DHCP Pool 4: BBA ---
+ip dhcp pool BBA_POOL
+ network 192.168.20.128 255.255.255.192
+ default-router 192.168.20.129
+ dns-server 8.8.8.8
+exit
+
+STEP 4: SAVE & VERIFY IN CISCO PACKET TRACER
+--------------------------------------------------------------------------------
+end
+write memory
+show ip interface brief
+show ip route
+
+STEP 5: TEST CONNECTIVITY ON PCs
+--------------------------------------------------------------------------------
+1. Click any PC -> Desktop -> IP Configuration -> Select "DHCP".
+2. Verify it receives an IP from its department's usable range.
+3. Open Command Prompt on a BPharm PC (192.168.20.2) and ping a BBA PC 
+   (192.168.20.130):
+   C:\> ping 192.168.20.130
+   (First ping may time out due to ARP; replies 2, 3, and 4 will succeed.)
+================================================================================
+
+
+*************************************************************************************
+*************************************************************************************
+*************************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*************************************************************************************
+*************************************************************************************
+*************************************************************************************
+
+
+
+*************************************************************************************
+*************************************************************************************
+*************************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+****************
