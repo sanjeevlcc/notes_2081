@@ -672,6 +672,655 @@ CLEANUP
 
 
 
+=====================================================================
+ PHP + APACHE (controlplane)  +  MYSQL (node01)   - FLAT INSTALL
+ Project: Student Records (CRUD app with PHP, CSS, JS, jQuery)
+=====================================================================
+
+---------------------------------------------------------------------
+ 1. ARCHITECTURE
+---------------------------------------------------------------------
+
+   +-----------+      HTTP :80       +---------------------------+
+   |  BROWSER  | ------------------> |  controlplane             |
+   |  (user)   |                     |  IP: 192.168.1.10         |
+   +-----------+                     |  Apache2 + PHP 8 + PDO    |
+                                     |  /var/www/php-apache-mysql|
+                                     +-------------+-------------+
+                                                   |
+                                         TCP :3306 (MySQL)
+                                                   |
+                                     +-------------v-------------+
+                                     |  node01                   |
+                                     |  IP: 192.168.1.11         |
+                                     |  MySQL Server             |
+                                     |  DB: school               |
+                                     |  Table: students          |
+                                     +---------------------------+
+
+
+
+ Request flow:
+   Browser -> index.php (HTML) -> app.js (jQuery AJAX)
+   -> create.php / read.php / update.php / delete.php
+   -> config.php (PDO) -> MySQL on node01 -> JSON -> browser table
+
+ Scenario:
+   A college office keeps student records. Staff add, search, edit
+   and delete students from the web page. The web server and the
+   database are on separate machines, like a real 2-tier setup.
+
+
+
+
+
+
+
+---------------------------------------------------------------------
+ 2. FOLDER TREE (on controlplane)
+---------------------------------------------------------------------
+
+ /var/www/php-apache-mysql/
+ |-- apache/
+ |   `-- apache_php.conf          (Apache virtual host)
+ |-- public/                      (Apache DocumentRoot)
+ |   |-- assets/
+ |   |   |-- css/
+ |   |   |   `-- style.css
+ |   |   `-- js/
+ |   |       `-- app.js           (jQuery AJAX code)
+ |   |-- dump/
+ |   |   `-- dump.sql             (DB schema + sample data)
+ |   |-- config.php               (MySQL connection to node01)
+ |   |-- create.php
+ |   |-- delete.php
+ |   |-- error.php
+ |   |-- index.php
+ |   |-- read.php
+ |   `-- update.php
+ `-- README.md
+
+
+
+
+---------------------------------------------------------------------
+ 3. STEP 1 - node01 : INSTALL AND CONFIGURE MYSQL
+---------------------------------------------------------------------
+ (run as root on node01)
+
+ ssh node01
+
+ apt update
+ apt install -y mysql-server
+
+
+ # allow remote connections
+ sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/mysql/mysql.conf.d/mysqld.cnf
+ systemctl restart mysql
+ systemctl enable mysql
+
+ # verify it listens on all interfaces
+ ss -tlnp | grep 3306
+
+ # create database, table, sample data and a limited user
+ # (user can connect ONLY from controlplane 172.30.1.2)
+ mysql <<'EOF'
+ CREATE DATABASE IF NOT EXISTS school CHARACTER SET utf8mb4;
+ USE school;
+
+ CREATE TABLE IF NOT EXISTS students (
+   id INT AUTO_INCREMENT PRIMARY KEY,
+   name VARCHAR(100) NOT NULL,
+   email VARCHAR(120) NOT NULL UNIQUE,
+   course VARCHAR(80) NOT NULL,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+ );
+ INSERT IGNORE INTO students (name,email,course) VALUES
+  ('Asha Sharma','asha@example.com','Computer Science'),
+  ('Ram Thapa','ram@example.com','Networking'),
+  ('Sita Gurung','sita@example.com','Cloud & DevOps');
+
+ CREATE USER IF NOT EXISTS 'webuser'@'172.30.1.2' IDENTIFIED BY 'StrongPass#123';
+ GRANT SELECT,INSERT,UPDATE,DELETE ON school.* TO 'webuser'@'192.168.1.10';
+ FLUSH PRIVILEGES;
+ EOF
+
+
+
+ # (if the heredoc above is indented when pasted, remove the leading
+ #  spaces before "EOF" so the closing EOF is at line start)
+
+
+
+ # if firewall (ufw) is active:
+ ufw allow from 172.30.1.2 to any port 3306
+
+ exit        # back to controlplane
+
+
+
+
+
+
+
+---------------------------------------------------------------------
+ 4. STEP 2 - controlplane : INSTALL APACHE + PHP
+---------------------------------------------------------------------
+
+ apt update
+ apt install -y apache2 php libapache2-mod-php php-mysql mysql-client tree
+ systemctl enable --now apache2
+
+ mkdir -p /var/www/php-apache-mysql/apache
+ mkdir -p /var/www/php-apache-mysql/public/assets/css
+ mkdir -p /var/www/php-apache-mysql/public/assets/js
+ mkdir -p /var/www/php-apache-mysql/public/dump
+
+
+root@controlplane:~$ tree /var/www/php-apache-mysql/
+/var/www/php-apache-mysql/
+|-- apache
+`-- public
+    |-- assets
+    |   |-- css
+    |   `-- js
+    `-- dump
+
+7 directories, 0 files
+
+
+root@node01:~$ hostname -I
+172.30.2.2
+
+
+
+
+ # TEST DB CONNECTION BEFORE CODING:
+ mysql -h 172.30.2.2 -u webuser -p'StrongPass#123' -e "SELECT @@hostname, COUNT(*) FROM school.students;"
+ # expected: node01 and a number (3). If error, fix network/grants first.
+
+
+
+---------------------------------------------------------------------
+ 5. STEP 3 - APACHE VIRTUAL HOST
+---------------------------------------------------------------------
+
+ cat > /var/www/php-apache-mysql/apache/apache_php.conf <<'EOF'
+<VirtualHost *:80>
+    ServerName controlplane
+    DocumentRoot /var/www/php-apache-mysql/public
+
+    <Directory /var/www/php-apache-mysql/public>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    DirectoryIndex index.php index.html
+    ErrorLog ${APACHE_LOG_DIR}/php-apache-mysql-error.log
+    CustomLog ${APACHE_LOG_DIR}/php-apache-mysql-access.log combined
+</VirtualHost>
+EOF
+
+
+ ln -s /var/www/php-apache-mysql/apache/apache_php.conf /etc/apache2/sites-available/php-apache-mysql.conf
+ a2dissite 000-default
+ a2ensite php-apache-mysql
+ apache2ctl configtest
+ systemctl reload apache2
+
+
+
+
+
+---------------------------------------------------------------------
+ 6. STEP 4 - PHP / CSS / JS FILES
+---------------------------------------------------------------------
+
+ ---- config.php  (MySQL connection to node01) ----
+
+ cat > /var/www/php-apache-mysql/public/config.php <<'EOF'
+<?php
+// Database lives on node01, NOT on this server
+define('DB_HOST', '192.168.1.11');
+define('DB_PORT', 3306);
+define('DB_NAME', 'school');
+define('DB_USER', 'webuser');
+define('DB_PASS', 'StrongPass#123');
+
+function is_ajax(): bool {
+    return ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest';
+}
+
+function json_out(array $data, int $code = 200): void {
+    http_response_code($code);
+    header('Content-Type: application/json');
+    echo json_encode($data);
+    exit;
+}
+
+function db(): PDO {
+    static $pdo = null;
+    if ($pdo) return $pdo;
+    try {
+        $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+                       DB_HOST, DB_PORT, DB_NAME);
+        $pdo = new PDO($dsn, DB_USER, DB_PASS, [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_TIMEOUT            => 5,
+        ]);
+        return $pdo;
+    } catch (PDOException $e) {
+        error_log('DB connect failed: ' . $e->getMessage());
+        if (is_ajax()) json_out(['ok' => false, 'error' => 'Database connection failed'], 500);
+        $db_error = $e->getMessage();   // lab only: remove in production
+        http_response_code(500);
+        include __DIR__ . '/error.php';
+        exit;
+    }
+}
+EOF
+
+ ---- error.php ----
+
+ cat > /var/www/php-apache-mysql/public/error.php <<'EOF'
+<?php $db_error = $db_error ?? 'Unknown error'; ?>
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Error</title>
+<link rel="stylesheet" href="/assets/css/style.css"></head>
+<body><div class="container">
+  <h1>Cannot reach the database</h1>
+  <div class="card">
+    <p><b>Web server:</b> <?= htmlspecialchars(gethostname()) ?></p>
+    <p><b>DB server:</b> <?= htmlspecialchars(DB_HOST) ?>:<?= DB_PORT ?></p>
+    <p><code><?= htmlspecialchars($db_error) ?></code></p>
+    <p>Check: MySQL running on node01, bind-address, firewall port 3306,
+       user grant for this host.</p>
+  </div>
+</div></body></html>
+EOF
+
+ ---- read.php ----
+
+ cat > /var/www/php-apache-mysql/public/read.php <<'EOF'
+<?php
+require __DIR__ . '/config.php';
+$pdo = db();
+$q = trim($_GET['q'] ?? '');
+
+if ($q !== '') {
+    $st = $pdo->prepare("SELECT * FROM students
+        WHERE name LIKE :q OR email LIKE :q OR course LIKE :q ORDER BY id DESC");
+    $st->execute([':q' => "%$q%"]);
+} else {
+    $st = $pdo->query("SELECT * FROM students ORDER BY id DESC");
+}
+
+json_out([
+    'ok'       => true,
+    'web_host' => gethostname(),
+    'db_host'  => $pdo->query('SELECT @@hostname')->fetchColumn(),
+    'rows'     => $st->fetchAll(),
+]);
+EOF
+
+ ---- create.php ----
+
+ cat > /var/www/php-apache-mysql/public/create.php <<'EOF'
+<?php
+require __DIR__ . '/config.php';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['ok'=>false,'error'=>'POST only'], 405);
+
+$name   = trim($_POST['name'] ?? '');
+$email  = trim($_POST['email'] ?? '');
+$course = trim($_POST['course'] ?? '');
+
+if ($name === '' || $course === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
+    json_out(['ok'=>false,'error'=>'Valid name, email and course are required'], 422);
+
+try {
+    $pdo = db();
+    $st = $pdo->prepare("INSERT INTO students (name,email,course) VALUES (?,?,?)");
+    $st->execute([$name, $email, $course]);
+    json_out(['ok'=>true,'id'=>$pdo->lastInsertId()]);
+} catch (PDOException $e) {
+    $msg = ($e->errorInfo[1] ?? 0) == 1062 ? 'Email already exists' : 'Insert failed';
+    json_out(['ok'=>false,'error'=>$msg], 400);
+}
+EOF
+
+ ---- update.php ----
+
+ cat > /var/www/php-apache-mysql/public/update.php <<'EOF'
+<?php
+require __DIR__ . '/config.php';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['ok'=>false,'error'=>'POST only'], 405);
+
+$id     = (int)($_POST['id'] ?? 0);
+$name   = trim($_POST['name'] ?? '');
+$email  = trim($_POST['email'] ?? '');
+$course = trim($_POST['course'] ?? '');
+
+if ($id <= 0 || $name === '' || $course === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
+    json_out(['ok'=>false,'error'=>'Invalid input'], 422);
+
+try {
+    $st = db()->prepare("UPDATE students SET name=?, email=?, course=? WHERE id=?");
+    $st->execute([$name, $email, $course, $id]);
+    json_out(['ok'=>true]);
+} catch (PDOException $e) {
+    json_out(['ok'=>false,'error'=>'Update failed (duplicate email?)'], 400);
+}
+EOF
+
+ ---- delete.php ----
+
+ cat > /var/www/php-apache-mysql/public/delete.php <<'EOF'
+<?php
+require __DIR__ . '/config.php';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(['ok'=>false,'error'=>'POST only'], 405);
+
+$id = (int)($_POST['id'] ?? 0);
+if ($id <= 0) json_out(['ok'=>false,'error'=>'Invalid id'], 422);
+
+$st = db()->prepare("DELETE FROM students WHERE id=?");
+$st->execute([$id]);
+json_out(['ok'=>true,'deleted'=>$st->rowCount()]);
+EOF
+
+ ---- index.php ----
+
+ cat > /var/www/php-apache-mysql/public/index.php <<'EOF'
+<?php require __DIR__ . '/config.php'; db(); // shows error.php if DB is down ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Records</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<div class="container">
+  <h1>Student Records</h1>
+  <p class="servers">
+    Web: <b id="webHost"><?= htmlspecialchars(gethostname()) ?></b> &nbsp;-&gt;&nbsp;
+    DB: <b id="dbHost">...</b>
+  </p>
+
+  <div class="card">
+    <h2 id="formTitle">Add student</h2>
+    <form id="studentForm">
+      <input type="hidden" name="id" id="id">
+      <input type="text"  name="name"   id="name"   placeholder="Full name" required>
+      <input type="email" name="email"  id="email"  placeholder="Email" required>
+      <input type="text"  name="course" id="course" placeholder="Course" required>
+      <button type="submit" id="saveBtn">Save</button>
+      <button type="button" id="cancelBtn" class="secondary" style="display:none">Cancel</button>
+    </form>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <input type="text" id="search" placeholder="Search name / email / course">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>
+EOF
+
+ NOTE: if controlplane has no internet, download jquery-3.7.1.min.js on
+ another machine, copy it to public/assets/js/jquery.min.js and change
+ the script tag in index.php to: <script src="/assets/js/jquery.min.js">
+
+
+
+
+
+ ---- assets/css/style.css ----
+
+ cat > /var/www/php-apache-mysql/public/assets/css/style.css <<'EOF'
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, Arial, sans-serif; background:#f2f5f9; color:#222; }
+.container { max-width:900px; margin:30px auto; padding:0 15px; }
+h1 { margin-bottom:5px; }
+.servers { color:#555; margin-top:0; }
+.card { background:#fff; padding:18px; border-radius:10px;
+        box-shadow:0 1px 5px rgba(0,0,0,.1); margin-bottom:20px; }
+input[type=text], input[type=email] { padding:10px; margin:4px 4px 4px 0;
+        border:1px solid #ccc; border-radius:6px; min-width:180px; }
+#search { width:100%; margin-bottom:12px; }
+button { padding:10px 16px; border:0; border-radius:6px; background:#2563eb;
+         color:#fff; cursor:pointer; }
+button.secondary { background:#6b7280; }
+button.del  { background:#dc2626; }
+button.edit { background:#16a34a; }
+button:hover { opacity:.9; }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
+th { background:#f8fafc; }
+#msg { margin-top:10px; font-weight:600; }
+.ok { color:#16a34a; } .err { color:#dc2626; }
+EOF
+
+
+
+
+ ---- assets/js/app.js  (jQuery AJAX) ----
+
+ cat > /var/www/php-apache-mysql/public/assets/js/app.js <<'EOF'
+$(function () {
+  const esc = s => $('<div>').text(s).html();
+  const ajax = (url, type, data) =>
+    $.ajax({ url, type, data, dataType: 'json',
+             headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+
+  function msg(text, ok = true) {
+    $('#msg').attr('class', ok ? 'ok' : 'err').text(text)
+             .stop(true).show().delay(3000).fadeOut();
+  }
+
+  function load(q = '') {
+    ajax('read.php?q=' + encodeURIComponent(q), 'GET').done(r => {
+      $('#dbHost').text(r.db_host);
+      const html = r.rows.map(s => `
+        <tr>
+          <td>${s.id}</td><td>${esc(s.name)}</td>
+          <td>${esc(s.email)}</td><td>${esc(s.course)}</td>
+          <td>
+            <button class="edit" data-id="${s.id}" data-name="${esc(s.name)}"
+                    data-email="${esc(s.email)}" data-course="${esc(s.course)}">Edit</button>
+            <button class="del" data-id="${s.id}">Delete</button>
+          </td>
+        </tr>`).join('');
+      $('#rows').html(html || '<tr><td colspan="5">No records</td></tr>');
+    }).fail(() => msg('Could not load data from database', false));
+  }
+
+  function resetForm() {
+    $('#studentForm')[0].reset(); $('#id').val('');
+    $('#formTitle').text('Add student'); $('#cancelBtn').hide();
+  }
+
+  $('#studentForm').on('submit', function (e) {
+    e.preventDefault();
+    const isEdit = $('#id').val() !== '';
+    ajax(isEdit ? 'update.php' : 'create.php', 'POST', $(this).serialize())
+      .done(() => { msg(isEdit ? 'Updated' : 'Added'); resetForm(); load($('#search').val()); })
+      .fail(x => msg((x.responseJSON && x.responseJSON.error) || 'Error', false));
+  });
+
+  $('#rows').on('click', '.edit', function () {
+    const d = $(this).data();
+    $('#id').val(d.id); $('#name').val(d.name);
+    $('#email').val(d.email); $('#course').val(d.course);
+    $('#formTitle').text('Edit student #' + d.id); $('#cancelBtn').show();
+    $('html,body').animate({ scrollTop: 0 }, 200);
+  });
+
+  $('#rows').on('click', '.del', function () {
+    if (!confirm('Delete this student?')) return;
+    ajax('delete.php', 'POST', { id: $(this).data('id') })
+      .done(() => { msg('Deleted'); load($('#search').val()); })
+      .fail(() => msg('Delete failed', false));
+  });
+
+  $('#cancelBtn').on('click', resetForm);
+
+  let t;
+  $('#search').on('input', function () {
+    clearTimeout(t); const v = this.value;
+    t = setTimeout(() => load(v), 300);
+  });
+
+  load();
+});
+EOF
+
+
+
+
+
+ ---- dump/dump.sql  (backup copy of schema + data) ----
+
+ cat > /var/www/php-apache-mysql/public/dump/dump.sql <<'EOF'
+CREATE DATABASE IF NOT EXISTS school CHARACTER SET utf8mb4;
+USE school;
+CREATE TABLE IF NOT EXISTS students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  course VARCHAR(80) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+INSERT IGNORE INTO students (name,email,course) VALUES
+ ('Asha Sharma','asha@example.com','Computer Science'),
+ ('Ram Thapa','ram@example.com','Networking'),
+ ('Sita Gurung','sita@example.com','Cloud & DevOps');
+EOF
+
+
+
+ SECURITY NOTE: Apache serves /public, so /dump/dump.sql is downloadable
+ from the browser. For anything beyond a lab, move dump/ outside public/
+ or delete it after setup.
+
+
+
+
+ ---- README.md ----
+
+ cat > /var/www/php-apache-mysql/README.md <<'EOF'
+# PHP + Apache + MySQL (2 servers)
+Web tier : controlplane (Apache + PHP)
+DB tier  : node01 (MySQL, database "school")
+Config   : public/config.php (change DB_HOST to node01 IP)
+EOF
+
+
+
+
+
+
+
+---------------------------------------------------------------------
+ 7. STEP 5 - PERMISSIONS AND TEST
+---------------------------------------------------------------------
+
+ chown -R www-data:www-data /var/www/php-apache-mysql
+ find /var/www/php-apache-mysql -type d -exec chmod 755 {} \;
+ find /var/www/php-apache-mysql -type f -exec chmod 644 {} \;
+ systemctl reload apache2
+
+ # test from terminal
+ curl -s localhost/read.php | head -c 400
+ # expect JSON containing "db_host":"node01"
+
+ # test from browser
+ http://192.168.1.10/
+ # header must show:  Web: controlplane -> DB: node01
+
+
+
+---------------------------------------------------------------------
+ 8. SMALL CASE TO UNDERSTAND THE SETUP
+---------------------------------------------------------------------
+
+ Case 1 - Data really lives on node01:
+   In the browser add a student "Test User".
+   On node01 run:
+     mysql -e "SELECT * FROM school.students;"
+   The new row is there. Controlplane has no MySQL data at all.
+
+ Case 2 - Edit / Delete / Search:
+   Use Edit and Delete buttons, type in the search box.
+   Watch on node01:  mysql -e "SELECT * FROM school.students;"
+
+ Case 3 - Break the database on purpose:
+   On node01:        systemctl stop mysql
+   Refresh browser -> error.php shows the connection failure.
+   On node01:        systemctl start mysql
+   Refresh -> site works again.
+   (Shows the web tier depends on the DB tier.)
+
+ Case 4 - Check logs:
+   controlplane: tail -f /var/log/apache2/php-apache-mysql-error.log
+   controlplane: tail -f /var/log/apache2/php-apache-mysql-access.log
+   node01      : journalctl -u mysql --no-pager | tail -30
+
+
+
+
+---------------------------------------------------------------------
+ 9. TROUBLESHOOTING
+---------------------------------------------------------------------
+
+ Error: Connection refused / timed out
+   - node01: systemctl status mysql ; ss -tlnp | grep 3306
+   - node01: bind-address must be 0.0.0.0
+   - firewall: ufw status ; ufw allow from 192.168.1.10 to any port 3306
+   - controlplane: nc -zv 192.168.1.11 3306
+
+ Error: Access denied for user 'webuser'@'...'
+   - Grant host must equal controlplane IP as seen by MySQL.
+     On node01:  mysql -e "SELECT user,host FROM mysql.user;"
+   - Re-create user with the correct IP if different.
+
+ Error: could not find driver
+   - apt install -y php-mysql ; systemctl restart apache2
+
+ Blank page / PHP source shown instead of page
+   - apt install -y libapache2-mod-php ; systemctl restart apache2
+   - tail /var/log/apache2/php-apache-mysql-error.log
+
+ Port 80 already in use
+   - ss -tlnp | grep :80   (stop the other service)
+
+ jQuery not loading (no internet on controlplane)
+   - use a local copy as described in the index.php section.
+
+---------------------------------------------------------------------
+ 10. NOTES
+---------------------------------------------------------------------
+ - Lab only: password is hardcoded and error details are shown on the
+   error page. In production use environment variables / a file outside
+   the web root, hide error details, and use HTTPS.
+ - Running Apache on a Kubernetes control plane is fine for a lab
+   (port 80 does not clash with the API server on 6443) but is not
+   recommended in production.
+ - Remote MySQL traffic is unencrypted by default in this lab; use
+   a private network or enable MySQL TLS for real deployments.
+
+
+
 ***************************************************************************************************
 ***************************************************************************************************
 ***************************************************************************************************
