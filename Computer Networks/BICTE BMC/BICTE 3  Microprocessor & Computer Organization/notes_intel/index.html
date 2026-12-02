@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 – Register Transfer and Microoperations | MCQ Practice</title>
+<style>
+  :root {
+    --ink:#172033; --muted:#667085; --line:#e5eaf2; --paper:#ffffff;
+    --bg:#f3f6fb; --brand:#3157d5; --brand-dark:#2443ad;
+    --good:#168653; --good-bg:#eaf8f0; --bad:#c33b45; --bad-bg:#fff0f0;
+    --hint:#fff8df; --hint-line:#f0d47a;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Arial, Helvetica, sans-serif; line-height:1.5;
+  }
+  .wrap { max-width:980px; margin:28px auto; padding:0 16px 40px; }
+  .hero {
+    background:linear-gradient(125deg,#182b59,#3157d5);
+    color:#fff; padding:26px 28px; border-radius:18px 18px 0 0;
+  }
+  .eyebrow { font-size:12px; letter-spacing:1.5px; text-transform:uppercase; opacity:.82; }
+  h1 { margin:7px 0 5px; font-size:clamp(23px,4vw,32px); line-height:1.2; }
+  .hero p { margin:0; opacity:.9; }
+  .panel {
+    background:var(--paper); border:1px solid var(--line); border-top:0;
+    border-radius:0 0 18px 18px; padding:24px;
+    box-shadow:0 12px 34px rgba(23,32,51,.07);
+  }
+  .hidden { display:none !important; }
+  .intro-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0; }
+  label { display:block; font-size:13px; font-weight:700; margin-bottom:6px; }
+  input[type="text"] {
+    width:100%; padding:12px 13px; border:1px solid #cfd7e5; border-radius:9px;
+    font-size:15px; outline:none;
+  }
+  input[type="text"]:focus { border-color:var(--brand); box-shadow:0 0 0 3px #3157d51c; }
+  .meta { display:flex; flex-wrap:wrap; gap:9px; margin:16px 0; }
+  .pill { background:#eef2ff; color:#2947ae; padding:6px 10px; border-radius:99px; font-size:12px; font-weight:700; }
+  button {
+    border:0; border-radius:9px; padding:11px 16px; cursor:pointer;
+    font-size:14px; font-weight:700; transition:.15s ease;
+  }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .primary { background:var(--brand); color:#fff; }
+  .primary:hover { background:var(--brand-dark); }
+  .secondary { background:#edf1f7; color:#25324a; }
+  .outline { background:#fff; border:1px solid #cfd7e5; color:#344054; }
+  .hint-btn { background:#fff5cf; color:#765400; border:1px solid var(--hint-line); }
+  .topline { display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+  .student { font-weight:700; font-size:14px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .progress-shell { height:10px; background:#e9edf5; border-radius:99px; overflow:hidden; margin:14px 0 7px; }
+  .progress-fill { height:100%; width:0; background:linear-gradient(90deg,#3157d5,#54a4ef); transition:width .25s ease; }
+  .progress-label { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
+  .question-card { border:1px solid var(--line); border-radius:14px; padding:22px; margin-top:20px; }
+  .q-kicker { color:var(--brand); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; }
+  h2 { font-size:20px; line-height:1.4; margin:9px 0 18px; }
+  .options { display:grid; gap:10px; }
+  .option {
+    display:flex; gap:11px; align-items:flex-start; width:100%; text-align:left;
+    padding:13px 14px; background:#fff; border:1px solid #dce2ec; color:var(--ink);
+    border-radius:10px; font-weight:500; line-height:1.4;
+  }
+  .option:hover:not(:disabled) { border-color:#8ca2ec; background:#f8faff; }
+  .option .letter {
+    flex:0 0 25px; height:25px; border-radius:7px; background:#eef1f7;
+    display:grid; place-items:center; font-weight:800; font-size:12px;
+  }
+  .option.selected { border-color:var(--brand); background:#f0f3ff; }
+  .option.correct { border-color:var(--good); background:var(--good-bg); color:#12683f; font-weight:700; }
+  .option.wrong { border-color:var(--bad); background:var(--bad-bg); color:#9d2630; font-weight:700; }
+  .option.correct .letter { background:#168653; color:white; }
+  .option.wrong .letter { background:#c33b45; color:white; }
+  .option:disabled { cursor:default; opacity:1; }
+  .hint-box, .feedback {
+    margin-top:14px; border-radius:10px; padding:12px 14px; font-size:14px;
+  }
+  .hint-box { background:var(--hint); border:1px solid var(--hint-line); color:#654b00; }
+  .feedback.good { background:var(--good-bg); border:1px solid #b8e5ca; color:#12683f; }
+  .feedback.bad { background:var(--bad-bg); border:1px solid #f1c3c6; color:#9d2630; }
+  .feedback strong { display:block; margin-bottom:3px; }
+  .controls { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:18px; }
+  .controls-right { display:flex; gap:9px; }
+  .summary-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:20px 0; }
+  .stat { background:#f6f8fc; border:1px solid var(--line); border-radius:12px; padding:15px; }
+  .stat .num { font-size:27px; font-weight:800; }
+  .stat .cap { color:var(--muted); font-size:12px; }
+  .review-item { padding:15px 0; border-bottom:1px solid var(--line); }
+  .review-item:last-child { border-bottom:0; }
+  .review-item p { margin:6px 0; }
+  .review-correct { color:var(--good); font-size:13px; }
+  .review-wrong { color:var(--bad); font-size:13px; }
+  .footer-note { text-align:center; color:#8992a3; font-size:11px; margin-top:17px; }
+  @media(max-width:650px) {
+    .wrap { margin:12px auto; padding:0 10px 25px; }
+    .hero { padding:21px 19px; }
+    .panel { padding:17px; }
+    .intro-grid { grid-template-columns:1fr; }
+    .question-card { padding:16px; }
+    h2 { font-size:18px; }
+    .summary-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media print {
+    body { background:#fff; }
+    .wrap { margin:0; max-width:none; }
+    .hero { border-radius:0; print-color-adjust:exact; }
+    .panel { box-shadow:none; border-radius:0; }
+    button, .footer-note { display:none !important; }
+  }
+</style>
+<!-- jQuery is loaded from a public CDN. An internet connection is needed for this library. -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Computer Organization and Architecture</div>
+    <h1>UNIT 2: Register Transfer and Microoperations</h1>
+    <p>40 scenario-based multiple-choice questions • Practice and self-assessment</p>
+  </header>
+
+  <main class="panel">
+    <section id="startScreen">
+      <h2>MCQ Practice Test</h2>
+      <p class="muted">Enter your name and begin. Select one answer for each question. Your first selection is final and cannot be changed. You can move between questions, use hints, and review your answers at the end.</p>
+      <div class="intro-grid">
+        <div>
+          <label for="studentName">Student name</label>
+          <input id="studentName" type="text" placeholder="Enter your full name" autocomplete="name">
+        </div>
+        <div>
+          <label for="studentClass">Class / Roll number (optional)</label>
+          <input id="studentClass" type="text" placeholder="e.g. BSc CSIT / Roll 12">
+        </div>
+      </div>
+      <div class="meta">
+        <span class="pill">40 Questions</span>
+        <span class="pill">1 mark each</span>
+        <span class="pill">No negative marking</span>
+        <span class="pill">Hints available</span>
+      </div>
+      <p class="muted"><strong>Topics:</strong> Registers and RTL, buses and memory transfers, arithmetic/logic/shift micro-operations, and ALSU.</p>
+      <button class="primary" id="startBtn">Start MCQ Test</button>
+    </section>
+
+    <section id="quizScreen" class="hidden">
+      <div class="topline">
+        <div>
+          <div class="student" id="studentDisplay"></div>
+          <div class="muted" id="classDisplay"></div>
+        </div>
+        <div class="pill" id="answeredPill">0 / 40 answered</div>
+      </div>
+      <div class="progress-shell"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label"><span id="progressText">Progress: 0%</span><span id="questionCounter">Question 1 of 40</span></div>
+
+      <article class="question-card">
+        <div class="q-kicker" id="topicLabel"></div>
+        <h2 id="questionText"></h2>
+        <div class="options" id="options"></div>
+        <div id="hintArea"></div>
+        <div id="feedbackArea"></div>
+      </article>
+
+      <div class="controls">
+        <button class="secondary" id="prevBtn">← Previous</button>
+        <div class="controls-right">
+          <button class="hint-btn" id="hintBtn">Show hint</button>
+          <button class="primary" id="nextBtn">Next →</button>
+          <button class="primary hidden" id="finishBtn">Finish test</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="hidden">
+      <div class="q-kicker">Test completed</div>
+      <h2 id="resultHeading">Your result</h2>
+      <p class="muted" id="resultIdentity"></p>
+      <div class="summary-grid">
+        <div class="stat"><div class="num" id="scoreNum">0/40</div><div class="cap">Total score</div></div>
+        <div class="stat"><div class="num" id="percentNum">0%</div><div class="cap">Percentage</div></div>
+        <div class="stat"><div class="num" id="correctNum">0</div><div class="cap">Correct answers</div></div>
+      </div>
+      <p id="resultMessage"></p>
+      <div class="controls">
+        <button class="secondary" id="restartBtn">Retake test</button>
+        <div class="controls-right">
+          <button class="outline" id="printBtn">Print result</button>
+          <button class="primary" id="reviewBtn">Review answers</button>
+        </div>
+      </div>
+      <div id="reviewArea" class="hidden"></div>
+    </section>
+    <div class="footer-note">Practice material based on Unit 2 learning objectives. Results are calculated in this browser.</div>
+  </main>
+</div>
+
+<script>
+$(function () {
+  const questions = [
+    {
+      topic:"2.1 Registers and RTL",
+      q:"A CPU needs a very small, fast storage location to hold a value temporarily while performing a calculation. Which component should it use?",
+      options:["Hard disk","Register","Optical drive","Printer buffer"],
+      answer:1,
+      hint:"It is located inside the CPU and is commonly built from flip-flops.",
+      explanation:"A register is a small, high-speed storage location inside the CPU used to hold data, addresses, or instructions temporarily."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"A designer builds an 8-bit register. How many flip-flops are normally required to store its 8 bits?",
+      options:["4","8","16","32"],
+      answer:1,
+      hint:"One flip-flop stores one bit.",
+      explanation:"An n-bit register requires n flip-flops. Therefore, an 8-bit register requires 8 flip-flops."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"A CPU must keep the address of the next instruction to be fetched. Which register performs this task?",
+      options:["Accumulator","Instruction Register","Program Counter","Memory Data Register"],
+      answer:2,
+      hint:"Its name is commonly abbreviated as PC.",
+      explanation:"The Program Counter (PC) stores the address of the next instruction to be fetched or executed."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"During instruction execution, the CPU needs to hold the currently fetched instruction. Which register is used?",
+      options:["Instruction Register","Stack Pointer","Accumulator","Memory Address Register"],
+      answer:0,
+      hint:"The register's name directly refers to the instruction being processed.",
+      explanation:"The Instruction Register (IR) holds the current instruction while the CPU decodes and executes it."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"A programmer writes the RTL statement A <- B. What does this statement mean?",
+      options:["Copy A into B","Add A and B","Copy B into A","Clear both A and B"],
+      answer:2,
+      hint:"Read the arrow as 'receives the contents of'.",
+      explanation:"A <- B means the contents of register B are transferred into register A. Register B is not changed."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"Register B contains 3AH. The operation A <- B is performed. What will happen?",
+      options:["A becomes 3AH and B remains 3AH","B becomes 00H","A becomes 00H","A and B exchange contents"],
+      answer:0,
+      hint:"A register transfer copies data; it does not automatically erase the source.",
+      explanation:"The contents of B are copied into A. The source register B retains its original value."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"A control signal P must allow transfer from R1 to R2 only when P is 1. Which RTL notation represents this?",
+      options:["R1 + R2","P: R2 <- R1","R2 <- NOT R1","P <- R1"],
+      answer:1,
+      hint:"The control condition is written before a colon.",
+      explanation:"P: R2 <- R1 means the transfer occurs only when the control condition P is true (1)."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"A system performs R1 <- R2 and R3 <- R4 during the same clock pulse. What is this called, assuming the hardware supports both transfers?",
+      options:["Sequential transfer","Simultaneous register transfer","Memory refresh","Arithmetic shift"],
+      answer:1,
+      hint:"Both transfers occur at the same time.",
+      explanation:"Simultaneous register transfers are multiple register transfers performed during the same clock pulse when the hardware permits them."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"In an 8085-based system, a programmer wants to use two 8-bit registers together as a 16-bit register pair. Which option is valid?",
+      options:["A and B","B and C","A and D","C and E"],
+      answer:1,
+      hint:"8085 register pairs include BC, DE, and HL.",
+      explanation:"The 8085 supports BC, DE, and HL as 16-bit register pairs. The accumulator A is not part of these register pairs."
+    },
+    {
+      topic:"2.1 Registers and RTL",
+      q:"A CPU is about to access a memory location and needs to hold that location's address. Which register is intended for this purpose?",
+      options:["MAR","MDR","IR","Accumulator"],
+      answer:0,
+      hint:"MAR stands for Memory Address Register.",
+      explanation:"The Memory Address Register (MAR) holds the address of the memory location being accessed."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"Several CPU registers need to communicate through a shared set of wires. What is this shared communication path called?",
+      options:["Decoder","Common bus","Clock generator","Cache tag"],
+      answer:1,
+      hint:"It is a group of lines used to transfer information between components.",
+      explanation:"A bus is a shared communication path. A common bus system allows several registers to use the same data-transfer path."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"A CPU sends the binary address of a memory location to memory. Which bus carries this information?",
+      options:["Data bus","Address bus","Control bus","Power bus"],
+      answer:1,
+      hint:"The bus is named after the information it carries.",
+      explanation:"The address bus carries the address of the memory or I/O location that the CPU wants to access."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"A CPU transfers the actual value 5AH from one component to another. Which bus carries the value?",
+      options:["Address bus","Data bus","Control bus","Expansion slot"],
+      answer:1,
+      hint:"The value itself is data, not an address or command.",
+      explanation:"The data bus carries the actual data being transferred between the CPU, memory, and other components."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"The CPU needs to indicate that memory must perform a read operation. Which bus carries the Read control signal?",
+      options:["Data bus","Address bus","Control bus","None of these"],
+      answer:2,
+      hint:"Read and Write are control signals.",
+      explanation:"The control bus carries signals such as Memory Read and Memory Write that coordinate system operations."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"A CPU wants to read the contents of the memory location whose address is stored in MAR. Which RTL statement is appropriate?",
+      options:["MAR <- MDR","MDR <- M[MAR]","M[MAR] <- MDR","MAR <- M[MDR]"],
+      answer:1,
+      hint:"For a read, data moves from memory into the memory data register.",
+      explanation:"MDR <- M[MAR] represents a memory read: the contents of the memory location addressed by MAR are loaded into MDR."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"The CPU must store the contents of MDR into the memory location identified by MAR. Which RTL statement is correct?",
+      options:["MDR <- M[MAR]","MAR <- MDR","M[MAR] <- MDR","M[ MDR ] <- MAR"],
+      answer:2,
+      hint:"For a write, the memory location receives the value held in MDR.",
+      explanation:"M[MAR] <- MDR represents a memory write: the contents of MDR are written into the memory location whose address is in MAR."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"During a memory read, which direction does the requested data travel?",
+      options:["CPU/register to memory","Memory to CPU/register","Control unit to clock","Address bus to power supply"],
+      answer:1,
+      hint:"The CPU is requesting data from memory.",
+      explanation:"In a memory read operation, data is transferred from the selected memory location to a CPU register, commonly MDR."
+    },
+    {
+      topic:"2.2 Bus and Memory Transfers",
+      q:"A bus system allows multiple registers to share one common data path. What should normally happen when a transfer is made?",
+      options:["All source registers drive the bus together","Only the selected source drives the bus","The address bus is permanently disabled","Every register must be cleared"],
+      answer:1,
+      hint:"Two different sources driving the same shared bus at once can cause a conflict.",
+      explanation:"Normally, only one source register is selected to place data on a common bus at a time; the destination register is enabled to receive it."
+    },
+    {
+      topic:"2.3 Arithmetic Micro-operations",
+      q:"Two registers contain 05H and 03H. The CPU performs R3 <- R1 + R2. What is the result in R3?",
+      options:["02H","08H","15H","0FH"],
+      answer:1,
+      hint:"Convert the small hexadecimal values to decimal or add them directly.",
+      explanation:"05H + 03H = 08H. The result is stored in R3."
+    },
+    {
+      topic:"2.3 Arithmetic Micro-operations",
+      q:"R1 contains 09H and R2 contains 04H. The CPU performs R3 <- R1 - R2. What is the result?",
+      options:["0DH","05H","04H","13H"],
+      answer:1,
+      hint:"Subtract the second register's value from the first.",
+      explanation:"09H - 04H = 05H, so R3 receives 05H."
+    },
+    {
+      topic:"2.3 Arithmetic Micro-operations",
+      q:"A counter register contains 0FH. It must be increased by one. Which micro-operation should be used?",
+      options:["Decrement","Complement","Increment","Rotate right"],
+      answer:2,
+      hint:"Increasing a value by one is called an increment operation.",
+      explanation:"Increment performs R1 <- R1 + 1. The value 0FH becomes 10H."
+    },
+    {
+      topic:"2.3 Arithmetic Micro-operations",
+      q:"A loop-control register contains 08H. The program must reduce its value by one. Which operation is suitable?",
+      options:["Increment","Decrement","OR","Rotate left"],
+      answer:1,
+      hint:"Reducing a value by one is the opposite of increment.",
+      explanation:"Decrement performs R1 <- R1 - 1. The value 08H becomes 07H."
+    },
+    {
+      topic:"2.3 Arithmetic Micro-operations",
+      q:"R1 = 05H, R2 = 03H, and the carry input CY = 1. What is the result of R3 <- R1 + R2 + CY?",
+      options:["07H","08H","09H","0AH"],
+      answer:2,
+      hint:"Add both register values and then add the carry bit.",
+      explanation:"05H + 03H + 1 = 09H. This is an addition with carry."
+    },
+    {
+      topic:"2.3 Logic Micro-operations",
+      q:"A processor must keep only the bit positions that are 1 in both input registers. Which logical operation should it perform?",
+      options:["OR","XOR","AND","NOT"],
+      answer:2,
+      hint:"The output is 1 only when both input bits are 1.",
+      explanation:"AND produces 1 only when both corresponding input bits are 1. For example, 1010 AND 1100 = 1000."
+    },
+    {
+      topic:"2.3 Logic Micro-operations",
+      q:"A program needs an output bit to be 1 when at least one of the corresponding input bits is 1. Which operation is required?",
+      options:["AND","OR","NOT","XNOR"],
+      answer:1,
+      hint:"This operation returns 1 if either input or both inputs are 1.",
+      explanation:"OR produces 1 when at least one input bit is 1. For example, 1010 OR 1100 = 1110."
+    },
+    {
+      topic:"2.3 Logic Micro-operations",
+      q:"A circuit should produce 1 only when the two corresponding input bits are different. Which operation is suitable?",
+      options:["AND","OR","XOR","NOT"],
+      answer:2,
+      hint:"This operation is often described as exclusive OR.",
+      explanation:"XOR produces 1 when the input bits differ. For example, 1010 XOR 1100 = 0110."
+    },
+    {
+      topic:"2.3 Logic Micro-operations",
+      q:"A programmer wants to invert every bit in a register. Which logic micro-operation should be used?",
+      options:["AND","OR","NOT","ADD"],
+      answer:2,
+      hint:"It changes 0 to 1 and 1 to 0.",
+      explanation:"NOT complements every bit. For example, NOT 1010 = 0101 for a 4-bit value."
+    },
+    {
+      topic:"2.3 Logic Micro-operations",
+      q:"Two input bits are 1 and 1. What is the output of XOR?",
+      options:["0","1","10","Undefined"],
+      answer:0,
+      hint:"XOR is 1 only when the two input bits are different.",
+      explanation:"For XOR, 1 XOR 1 = 0 because both inputs are the same."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"An unsigned binary value 00000101 is shifted logically one position to the left. What is the result?",
+      options:["00000010","00001010","10000010","00000101"],
+      answer:1,
+      hint:"Move every bit one place left and put 0 in the rightmost position.",
+      explanation:"Logical shift left gives 00001010. For an unsigned value, this corresponds to multiplying by 2 when no significant bit is lost."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"The 8-bit value 00000101 is shifted logically one position to the right. What is the result?",
+      options:["00001010","10000010","00000010","00000100"],
+      answer:2,
+      hint:"Move each bit one position right and fill the leftmost position with 0.",
+      explanation:"Logical shift right gives 00000010. The rightmost bit shifted out is discarded."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"A signed binary number is shifted right, and the sign must be retained. Which operation should be selected?",
+      options:["Logical shift right","Arithmetic shift right","Logical shift left","Rotate left"],
+      answer:1,
+      hint:"This right-shift operation copies the original most significant sign bit into the new leftmost position.",
+      explanation:"Arithmetic shift right preserves the sign bit (MSB), unlike logical shift right, which fills the new leftmost position with 0."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"A bit shifted out of one end of a register must re-enter at the opposite end. Which operation is required?",
+      options:["Logical shift","Arithmetic shift","Circular shift / rotate","Decrement"],
+      answer:2,
+      hint:"The bit travels around the register rather than being discarded.",
+      explanation:"A circular shift, also called a rotate, moves the outgoing bit into the vacant position at the other end."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"An 8-bit register contains 10000001. After a circular rotate-left operation by one bit, what is the result?",
+      options:["00000010","00000011","01000000","11000000"],
+      answer:1,
+      hint:"The leftmost 1 wraps around to the rightmost position.",
+      explanation:"Rotate left moves 10000001 to 00000011: the leftmost bit wraps around into the least significant bit."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"An 8-bit register contains 10000001. After a circular rotate-right operation by one bit, what is the result?",
+      options:["00000011","01000000","11000000","10000010"],
+      answer:2,
+      hint:"The rightmost 1 wraps around to the leftmost position.",
+      explanation:"Rotate right moves 10000001 to 11000000: the rightmost bit wraps around into the most significant bit."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"A student is practising 8085 rotate instructions. Which register is directly operated on by RLC, RAL, RRC, and RAR?",
+      options:["Register B","Register C","Accumulator A","Program Counter"],
+      answer:2,
+      hint:"These 8085 rotate instructions are accumulator-specific.",
+      explanation:"The 8085 RLC, RAL, RRC, and RAR instructions operate only on the accumulator."
+    },
+    {
+      topic:"2.3 Shift Micro-operations",
+      q:"In the 8085, a student executes RLC. Which flag is affected by this rotate instruction?",
+      options:["Zero only","Sign only","Carry only","All flags"],
+      answer:2,
+      hint:"The bit rotated out of the accumulator is copied into this flag.",
+      explanation:"8085 rotate instructions affect only the Carry flag (CY). The other condition flags are not affected."
+    },
+    {
+      topic:"2.4 Arithmetic Logic Shift Unit",
+      q:"A CPU component is designed to perform arithmetic, logical, and shift operations. What is it called in this unit?",
+      options:["Memory Address Unit","Arithmetic Logic Shift Unit","Instruction Decoder only","Input/Output Controller"],
+      answer:1,
+      hint:"The abbreviation is ALSU.",
+      explanation:"The Arithmetic Logic Shift Unit (ALSU) combines arithmetic, logic, and shift capabilities."
+    },
+    {
+      topic:"2.4 Arithmetic Logic Shift Unit",
+      q:"The control unit must choose whether the ALSU performs addition, AND, or shift-right. Which component selects the required operation?",
+      options:["Control unit","Output register","Keyboard","Hard disk"],
+      answer:0,
+      hint:"It issues control signals to coordinate the CPU's operations.",
+      explanation:"The control unit generates the control signals that select the operation to be performed by the ALSU."
+    },
+    {
+      topic:"2.4 Arithmetic Logic Shift Unit",
+      q:"After an ALSU completes an operation, the resulting value needs to be held temporarily. Which component is commonly used?",
+      options:["Input device","Output register","Address bus","Program counter only"],
+      answer:1,
+      hint:"It stores the result produced by the unit.",
+      explanation:"The output register stores the result generated by the arithmetic, logic, or shift circuitry."
+    },
+    {
+      topic:"2.4 Arithmetic Logic Shift Unit",
+      q:"A CPU needs to perform addition, subtraction, AND, OR, and shifting. What is the main advantage of combining these functions in an ALSU?",
+      options:["It eliminates all registers","It provides several operations using integrated hardware","It replaces secondary storage","It removes the need for instructions"],
+      answer:1,
+      hint:"Think about integration, hardware sharing, and CPU efficiency.",
+      explanation:"An ALSU integrates arithmetic, logic, and shift functions, helping reduce separate hardware requirements and improve processing efficiency."
+    }
+  ];
+
+  let current = 0;
+  let answers = Array(questions.length).fill(null);
+  let hintsShown = Array(questions.length).fill(false);
+  let submitted = false;
+  let student = "";
+  let studentClass = "";
+
+  function answeredCount() {
+    return answers.filter(a => a !== null).length;
+  }
+
+  function updateProgress() {
+    const count = answeredCount();
+    const percent = Math.round((count / questions.length) * 100);
+    $("#progressFill").css("width", percent + "%");
+    $("#progressText").text("Answered: " + percent + "%");
+    $("#answeredPill").text(count + " / " + questions.length + " answered");
+    $("#questionCounter").text("Question " + (current + 1) + " of " + questions.length);
+  }
+
+  function renderQuestion() {
+    const item = questions[current];
+    $("#topicLabel").text(item.topic);
+    $("#questionText").text((current + 1) + ". " + item.q);
+    $("#options").empty();
+    $("#hintArea").empty();
+    $("#feedbackArea").empty();
+
+    item.options.forEach((option, index) => {
+      const letter = String.fromCharCode(65 + index);
+      const btn = $("<button>", {type:"button", class:"option"});
+      btn.append($("<span>", {class:"letter", text:letter}));
+      btn.append($("<span>", {text:option}));
+      if (answers[current] === index) btn.addClass("selected");
+      if (submitted || answers[current] !== null) {
+        btn.prop("disabled", true);
+        if (index === item.answer) btn.addClass("correct");
+        if (answers[current] === index && index !== item.answer) btn.addClass("wrong");
+      } else {
+        btn.on("click", function () {
+          if (submitted || answers[current] !== null) return;
+          answers[current] = index;
+          renderQuestion();
+          updateProgress();
+        });
+      }
+      $("#options").append(btn);
+    });
+
+
+    if (hintsShown[current]) {
+      $("#hintArea").html('<div class="hint-box"><strong>Hint:</strong> ' + item.hint + '</div>');
+    }
+
+    if (submitted || answers[current] !== null) {
+      const isCorrect = answers[current] === item.answer;
+      const feedbackClass = isCorrect ? "good" : "bad";
+      const heading = isCorrect ? "Correct answer!" : "Not quite. Correct answer: " + String.fromCharCode(65 + item.answer) + ". " + item.options[item.answer];
+      $("#feedbackArea").html(
+        '<div class="feedback ' + feedbackClass + '"><strong>' + heading + '</strong>' + item.explanation + '<p style="margin:6px 0 0">Answer locked. Your selection cannot be changed.</p></div>'
+      );
+    }
+
+    $("#prevBtn").prop("disabled", current === 0);
+    $("#nextBtn").toggleClass("hidden", current === questions.length - 1);
+    $("#finishBtn").toggleClass("hidden", current !== questions.length - 1);
+    $("#hintBtn").prop("disabled", submitted || answers[current] !== null || hintsShown[current]);
+    $("#hintBtn").text(hintsShown[current] ? "Hint shown" : "Show hint");
+    updateProgress();
+  }
+
+  function showResults() {
+    submitted = true;
+    const correct = answers.reduce((total, value, index) => total + (value === questions[index].answer ? 1 : 0), 0);
+    const percent = Math.round((correct / questions.length) * 100);
+    $("#quizScreen").addClass("hidden");
+    $("#resultScreen").removeClass("hidden");
+    $("#resultHeading").text("Well done, " + student + "!");
+    $("#resultIdentity").text(studentClass ? "Class / Roll number: " + studentClass : "Your MCQ practice result");
+    $("#scoreNum").text(correct + " / " + questions.length);
+    $("#percentNum").text(percent + "%");
+    $("#correctNum").text(correct);
+    let message = "";
+    if (percent >= 85) message = "Excellent performance. You have a strong understanding of Unit 2.";
+    else if (percent >= 70) message = "Good work. Review the explanations for any questions you missed.";
+    else if (percent >= 50) message = "Fair attempt. Revisit the notes and practise the topics where you made mistakes.";
+    else message = "Keep practising. Review the basic concepts and try the test again.";
+    $("#resultMessage").text(message);
+    $("#reviewArea").addClass("hidden").empty();
+  }
+
+  function buildReview() {
+    let html = '<h2 style="margin-top:24px">Answer review</h2>';
+    questions.forEach((item, index) => {
+      const chosen = answers[index];
+      const correct = chosen === item.answer;
+      html += '<div class="review-item">';
+      html += '<div class="q-kicker">' + (index + 1) + '. ' + item.topic + '</div>';
+      html += '<p><strong>' + item.q + '</strong></p>';
+      html += '<p class="' + (correct ? 'review-correct' : 'review-wrong') + '">';
+      html += correct ? 'Your answer: ' : 'Your answer: ';
+      html += chosen === null ? 'Not answered' : String.fromCharCode(65 + chosen) + '. ' + item.options[chosen];
+      html += correct ? ' — Correct' : '<br>Correct answer: ' + String.fromCharCode(65 + item.answer) + '. ' + item.options[item.answer];
+      html += '</p><p class="muted">' + item.explanation + '</p></div>';
+    });
+    $("#reviewArea").html(html).removeClass("hidden");
+    $("#reviewBtn").text("Hide review");
+  }
+
+  $("#startBtn").on("click", function () {
+    student = $.trim($("#studentName").val());
+    studentClass = $.trim($("#studentClass").val());
+    if (!student) {
+      alert("Please enter the student's name before starting.");
+      $("#studentName").trigger("focus");
+      return;
+    }
+    $("#studentDisplay").text("Student: " + student);
+    $("#classDisplay").text(studentClass ? "Class / Roll: " + studentClass : "");
+    $("#startScreen").addClass("hidden");
+    $("#quizScreen").removeClass("hidden");
+    renderQuestion();
+  });
+
+  $("#prevBtn").on("click", function () {
+    if (current > 0) { current--; renderQuestion(); }
+  });
+  $("#nextBtn").on("click", function () {
+    if (current < questions.length - 1) { current++; renderQuestion(); }
+  });
+  $("#hintBtn").on("click", function () {
+    hintsShown[current] = true;
+    renderQuestion();
+  });
+  $("#finishBtn").on("click", function () {
+    const missing = questions.length - answeredCount();
+    if (missing > 0 && !confirm("You have " + missing + " unanswered question(s). Do you want to finish anyway?")) return;
+    showResults();
+  });
+  $("#reviewBtn").on("click", function () {
+    if ($("#reviewArea").hasClass("hidden")) buildReview();
+    else { $("#reviewArea").addClass("hidden"); $("#reviewBtn").text("Review answers"); }
+  });
+  $("#restartBtn").on("click", function () {
+    current = 0;
+    answers = Array(questions.length).fill(null);
+    hintsShown = Array(questions.length).fill(false);
+    submitted = false;
+    $("#resultScreen").addClass("hidden");
+    $("#startScreen").removeClass("hidden");
+    $("#studentName").val(student);
+    $("#studentClass").val(studentClass);
+  });
+  $("#printBtn").on("click", function () { window.print(); });
+});
+</script>
+</body>
+</html>
