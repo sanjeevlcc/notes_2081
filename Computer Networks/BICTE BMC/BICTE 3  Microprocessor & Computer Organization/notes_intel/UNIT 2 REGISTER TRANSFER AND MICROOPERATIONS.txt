@@ -175,3 +175,803 @@ Initial State: A = 05H (0000 0101), CY = 0
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+................................................................................
+UNIT 2: REGISTER TRANSFER AND MICROOPERATIONS
+................................................................................
+
+Lecture Hours: 8 LH
+
+SPECIFIC OBJECTIVES:
+- Explain Register Transfer Language.
+- Apply different microoperations to perform specific tasks.
+
+CONTENTS:
+2.1 Register and Register Transfer Language
+2.2 Bus and Memory Transfers
+2.3 Arithmetic, Logic and Shift Micro-operations
+2.4 Arithmetic Logic Shift Unit
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2.1 REGISTER AND REGISTER TRANSFER LANGUAGE
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1. REGISTER
+-----------------------
+- A register is a small and fast storage location inside the CPU.
+- It is used to temporarily store data, instructions and addresses.
+- Registers are made up of flip-flops.
+- An n-bit register contains n flip-flops.
+
+Examples:
+  8-bit Register  = 8 Flip-flops
+  16-bit Register = 16 Flip-flops
+
+
+
+
+Common CPU Registers:
+-----------------------
+1. Accumulator (A)       : Stores arithmetic and logical results.
+2. General Purpose       : Stores temporary data.
+3. Program Counter (PC)  : Stores address of the next instruction.
+4. Instruction Register : Stores the current instruction.
+5. Memory Address (MAR)  : Stores memory address.
+6. Memory Data (MDR)     : Stores data transferred to/from memory.
+
+
+
+
+
+In 8085:                https://www.sim8085.com/
+----------------------------------------------
+- A, B, C, D, E, H and L are 8-bit registers.
+- BC, DE and HL are 16-bit register pairs.
+- PC and SP are 16-bit registers.
+
+
+
+
+
+2. REGISTER TRANSFER LANGUAGE (RTL)
+----------------------------------------------
+- RTL is a symbolic language used to describe data transfer between registers.
+- It shows how data moves from one register to another.
+- It also describes operations performed on register data.
+
+Basic Symbol:
+
+       R2 <- R1
+
+Meaning:
+Copy the contents of register R1 into register R2.
+
+
+
+
+
+Example:
+
+       A <- B
+
+Meaning:
+Copy the contents of register B into accumulator A.
+
+
+
+
+
+Important:
+- Original contents of B remain unchanged.
+- Only contents of A are replaced.
+
+
+
+
+
+More Examples:
+
+       A <- 05H
+       Load 05H into A.
+
+       B <- C
+       Copy C into B.
+
+       A <- A + B
+       Add B to A and store result in A.
+
+       A <- A - B
+       Subtract B from A and store result in A.
+
+       A <- A AND B
+       Perform AND operation.
+
+       A <- NOT A
+       Complement all bits of A.
+
+
+
+
+
+3. CONDITIONAL REGISTER TRANSFER
+----------------------------------------------
+- A register transfer can be performed based on a control condition.
+
+Example:
+
+       P: R2 <- R1
+
+Meaning:
+- If P = 1, transfer contents of R1 into R2.
+- If P = 0, no transfer takes place.
+
+
+
+
+
+4. SIMULTANEOUS REGISTER TRANSFER
+----------------------------------------------
+- Two or more register transfers can occur at the same clock pulse if hardware supports them.
+
+Example:
+
+       R1 <- R2, R3 <- R4
+
+Meaning:
+- Copy R2 into R1.
+- Copy R4 into R3.
+- Both operations occur simultaneously.
+
+
+
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2.2 BUS AND MEMORY TRANSFERS
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1. BUS
+-----------------------
+- A bus is a group of wires used to transfer data between different components of a computer.
+- It provides a common communication path between CPU, memory and registers.
+
+Types of Computer Bus:
+        
+        A. DATA BUS
+           - Transfers actual data.
+           - Usually bidirectional.
+        
+        B. ADDRESS BUS
+           - Carries memory or I/O addresses.
+           - Usually unidirectional from CPU.
+        
+        C. CONTROL BUS
+           - Carries control signals.
+           - Examples: Read, Write and Interrupt signals.
+
+
+
+
+
+
+
+2. COMMON BUS SYSTEM
+-----------------------
+- A common bus system allows multiple registers to share the same communication path.
+- Only one source register should send data through the bus at a time.
+- The destination register receives data from the bus.
+
+Example:
+
+       R1 ------> BUS ------> R2
+
+RTL:
+
+       R2 <- R1
+
+Advantages:
+- Reduces the number of connecting wires.
+- Simplifies data transfer.
+- Reduces hardware complexity.
+
+
+
+
+
+
+3. MEMORY TRANSFER
+-----------------------
+- Memory transfer means moving data between CPU registers and memory.
+- There are two basic types of memory transfers.
+
+        A. MEMORY READ
+        -----------------------
+        - Transfers data from memory to CPU.
+        - Uses the Read control signal.
+        
+        RTL:
+        
+               MDR <- M[MAR]
+        
+        Meaning:
+        Read data from the memory location whose address is stored in MAR and place it in MDR.
+
+        B. MEMORY WRITE
+        -----------------------
+        - Transfers data from CPU to memory.
+        - Uses the Write control signal.
+        
+        RTL:
+        
+               M[MAR] <- MDR
+        
+        Meaning:
+        Write the contents of MDR into the memory location whose address is stored in MAR.
+        
+
+
+
+
+4. DIFFERENCE BETWEEN MEMORY READ AND MEMORY WRITE
+----------------------------------------------
+MEMORY READ:
+- Data moves from memory to CPU.
+- Uses Read control signal.
+
+MEMORY WRITE:
+- Data moves from CPU to memory.
+- Uses Write control signal.
+
+
+
+
+
+
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2.3 ARITHMETIC, LOGIC AND SHIFT MICRO-OPERATIONS
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+MICRO-OPERATIONS
+-----------------------
+- A micro-operation is an elementary operation performed on data stored in registers.
+- It is usually completed within one clock pulse.
+- Micro-operations are the basic operations performed inside the CPU.
+
+
+
+
+Four Main Types:
+-----------------------
+1. Register Transfer Micro-operations
+2. Arithmetic Micro-operations
+3. Logic Micro-operations
+4. Shift Micro-operations
+
+
+
+
+
+................................................................................
+A. ARITHMETIC MICRO-OPERATIONS
+................................................................................
+
+- Arithmetic micro-operations perform mathematical operations on register data.
+
+Common Arithmetic Micro-operations:
+
+1. ADDITION
+-----------------------
+RTL:
+
+       R3 <- R1 + R2
+
+Meaning:
+Add contents of R1 and R2 and store the result in R3.
+
+Example:
+
+       R1 = 05H
+       R2 = 03H
+
+       R3 = 05H + 03H
+       R3 = 08H
+
+
+2. SUBTRACTION
+-----------------------
+RTL:
+
+       R3 <- R1 - R2
+
+Meaning:
+Subtract R2 from R1 and store the result in R3.
+
+Example:
+
+       R1 = 05H
+       R2 = 02H
+
+       R3 = 05H - 02H
+       R3 = 03H
+
+
+3. INCREMENT
+-----------------------
+RTL:
+
+       R1 <- R1 + 1
+
+Meaning:
+Increase the contents of R1 by one.
+
+Example:
+
+       R1 = 05H
+       INCREMENT R1
+       R1 = 06H
+
+
+4. DECREMENT
+-----------------------
+RTL:
+
+       R1 <- R1 - 1
+
+Meaning:
+Decrease the contents of R1 by one.
+
+Example:
+
+       R1 = 05H
+       DECREMENT R1
+       R1 = 04H
+
+
+5. ADD WITH CARRY
+-----------------------
+RTL:
+
+       R3 <- R1 + R2 + CY
+
+Meaning:
+Add two registers along with the carry bit.
+
+Example:
+
+       R1 = 05H
+       R2 = 03H
+       CY = 1
+
+       R3 = 05H + 03H + 1
+       R3 = 09H
+
+
+................................................................................
+B. LOGIC MICRO-OPERATIONS
+................................................................................
+
+- Logic micro-operations perform bit-by-bit logical operations on register contents.
+- They are mainly used for data manipulation and bit testing.
+
+Common Logic Micro-operations:
+
+1. AND OPERATION
+-----------------------
+RTL:
+
+       R3 <- R1 AND R2
+
+Example:
+
+       R1 = 1010
+       R2 = 1100
+       --------------
+       R3 = 1000
+
+
+2. OR OPERATION
+-----------------------
+RTL:
+
+       R3 <- R1 OR R2
+
+Example:
+
+       R1 = 1010
+       R2 = 1100
+       --------------
+       R3 = 1110
+
+
+3. XOR OPERATION
+-----------------------
+RTL:
+
+       R3 <- R1 XOR R2
+
+Example:
+
+       R1 = 1010
+       R2 = 1100
+       --------------
+       R3 = 0110
+
+
+4. NOT OPERATION
+-----------------------
+RTL:
+
+       R2 <- NOT R1
+
+Example:
+
+       R1 = 1010
+       R2 = 0101
+
+Meaning:
+Change every 0 into 1 and every 1 into 0.
+
+
+TRUTH TABLE:
+
+       A    B    AND    OR    XOR
+       ---------------------------
+       0    0     0      0     0
+       0    1     0      1     1
+       1    0     0      1     1
+       1    1     1      1     0
+
+
+
+
+
+
+
+
+
+
+................................................................................
+C. SHIFT MICRO-OPERATIONS
+................................................................................
+
+- Shift micro-operations move bits of a register either to the left or right.
+- They are used in multiplication, division and bit manipulation.
+
+
+
+
+
+
+
+Types of Shift Operations:
+
+1. LOGICAL SHIFT LEFT (LSL)
+-----------------------
+- All bits move one position to the left.
+- Vacant rightmost bit is filled with 0.
+- Leftmost bit is discarded.
+
+Example:
+
+       Before:  0000 0101
+       After:   0000 1010
+
+
+2. LOGICAL SHIFT RIGHT (LSR)
+-----------------------
+- All bits move one position to the right.
+- Vacant leftmost bit is filled with 0.
+- Rightmost bit is discarded.
+
+Example:
+
+       Before:  0000 0101
+       After:   0000 0010
+
+
+3. ARITHMETIC SHIFT LEFT
+-----------------------
+- Shifts bits one position to the left.
+- Rightmost position is filled with 0.
+- May cause overflow in signed binary numbers.
+
+Example:
+
+       Before:  0000 0101
+       After:   0000 1010
+
+
+4. ARITHMETIC SHIFT RIGHT
+-----------------------
+- Shifts bits one position to the right.
+- The sign bit (MSB) is preserved.
+- Used for signed binary division by 2.
+
+Example:
+
+       Before:  1000 0100
+       After:   1100 0010
+
+
+5. CIRCULAR SHIFT (ROTATE)
+-----------------------
+- In circular shift, the bit shifted out from one end enters the other end.
+- No bit is lost.
+
+ROTATE LEFT:
+
+       Before:  1000 0001
+       After:   0000 0011
+
+ROTATE RIGHT:
+
+       Before:  1000 0001
+       After:   1100 0000
+
+
+NOTE:
+In 8085, the rotate instructions are:
+
+       RLC = Rotate Accumulator Left
+       RAL = Rotate Accumulator Left through Carry
+       RRC = Rotate Accumulator Right
+       RAR = Rotate Accumulator Right through Carry
+
+- These instructions operate only on the accumulator.
+- They affect only the Carry flag.
+
+
+
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2.4 ARITHMETIC LOGIC SHIFT UNIT (ALSU)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1. INTRODUCTION
+-----------------------
+- Arithmetic Logic Shift Unit (ALSU) is a digital circuit used to perform arithmetic, logical and shift operations.
+- It combines the functions of an Arithmetic Logic Unit (ALU) and a shift unit.
+- It is an important component of the CPU.
+
+
+
+
+2. MAIN FUNCTIONS OF ALSU
+-----------------------
+        A. ARITHMETIC OPERATIONS
+           - Addition
+           - Subtraction
+           - Increment
+           - Decrement
+        
+        B. LOGICAL OPERATIONS
+           - AND
+           - OR
+           - XOR
+           - NOT
+        
+        C. SHIFT OPERATIONS
+           - Shift Left
+           - Shift Right
+           - Rotate Left
+           - Rotate Right
+        
+
+
+
+
+3. MAIN COMPONENTS OF ALSU
+----------------------------------------------
+        1. Input Registers:
+           Store the data required for operations.
+        
+        2. Arithmetic Circuit:
+           Performs mathematical operations.
+        
+        3. Logic Circuit:
+           Performs logical operations.
+        
+        4. Shift Circuit:
+           Performs left and right shifting.
+        
+        5. Control Unit:
+           Selects the required operation.
+        
+        6. Output Register:
+           Stores the final result.
+
+
+
+
+
+4. WORKING OF ALSU
+-----------------------
+        Step 1: Data is received from input registers.
+        
+        Step 2: The control unit selects the required operation.
+        
+        Step 3: The arithmetic, logic or shift circuit performs the operation.
+        
+        Step 4: The result is transferred to the output register.
+        
+        Step 5: Status flags may be updated depending on the operation.
+
+
+
+
+5. ADVANTAGES OF ALSU
+-----------------------
+        - Performs different operations using common hardware.
+        - Increases processing speed.
+        - Reduces hardware complexity.
+        - Improves CPU efficiency.
+        - Supports arithmetic, logical and shift operations.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+IMPORTANT DIFFERENCES
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1. REGISTER TRANSFER vs MICRO-OPERATION
+
+REGISTER TRANSFER:
+- Moves data from one register to another.
+- Example: R2 <- R1
+
+MICRO-OPERATION:
+- Performs a basic operation on register data.
+- Example: R3 <- R1 + R2
+
+
+2. ARITHMETIC vs LOGIC MICRO-OPERATIONS
+
+ARITHMETIC:
+- Performs mathematical operations.
+- Examples: Addition, subtraction, increment and decrement.
+
+LOGIC:
+- Performs bitwise logical operations.
+- Examples: AND, OR, XOR and NOT.
+
+
+3. LOGICAL SHIFT vs ARITHMETIC SHIFT
+
+LOGICAL SHIFT:
+- Vacant bit position is filled with 0.
+
+ARITHMETIC SHIFT:
+- In right shift, the sign bit is preserved.
+
+
+4. SHIFT vs ROTATE
+
+SHIFT:
+- A bit shifted out is discarded.
+
+ROTATE:
+- A bit shifted out is re-entered at the opposite end.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+QUICK REVISION
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1. What is a register?
+   A small and fast storage location inside the CPU.
+
+2. What is RTL?
+   A symbolic language used to describe register transfers and operations.
+
+3. What is a bus?
+   A common communication path used to transfer data.
+
+4. What are the three main types of buses?
+   Data Bus, Address Bus and Control Bus.
+
+5. What is a micro-operation?
+   An elementary operation performed on data stored in registers.
+
+6. What are the four main types of micro-operations?
+   Register Transfer, Arithmetic, Logic and Shift.
+
+7. What is an arithmetic micro-operation?
+   An operation that performs mathematical calculations.
+
+8. What is a logic micro-operation?
+   An operation that performs bitwise logical calculations.
+
+9. What is a shift operation?
+   An operation that moves bits left or right.
+
+10. What is ALSU?
+    A unit that performs arithmetic, logical and shift operations.
+
+
+
+
+
