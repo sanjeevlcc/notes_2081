@@ -1361,9 +1361,292 @@ EOF
 ***************************************************************************************************
 ***************************************************************************************************
 ***************************************************************************************************
+Squid is a free, open-source caching and forwarding proxy server
+that sits between client devices and the internet to manage, 
+filter, and speed up web traffic. It commonly handles HTTP, HTTPS, 
+and FTP requests, runs on Linux, Windows, and other operating 
+systems, and defaults to port 3128.
 
 
 
+Core Functions
+-----------------
+          • Caching: 
+               Stores frequently accessed content in RAM or on 
+               disk to serve repeat requests locally, cutting 
+               bandwidth use and reducing latency.
+          
+          • Access Control (ACLs): 
+               Restricts or allows traffic by IP address, 
+               domain, URL pattern, port, time of day, or user.
+          
+          • Authentication: 
+               Integrates with external directories such as
+               LDAP and Kerberos to verify users before 
+               granting web access.
+          
+          • Logging & Monitoring: 
+               Records request activity (such as in access.log) 
+               for auditing, troubleshooting, and traffic analysis.
+          
+          • Reverse Proxy / Acceleration: 
+               Sits in front of web servers to cache origin
+               responses and improve delivery speeds.
+
+
+
+
+=====================================================================
+ LAB: SQUID PROXY SERVER WITH VISIBLE CACHING
+=====================================================================
+
+---------------------------------------------------------------------
+ 1. ARCHITECTURE
+---------------------------------------------------------------------
+
+ +----------+   proxy :3128   +-----------------+   HTTP :80   +----------+
+ | BROWSER  | --------------> |  controlplane   | -----------> |  node01  |
+ | (client) |                 |  192.168.1.10   |              |  .1.11   |
+ +----------+ <-------------- |  Squid + cache  | <----------- |  Apache  |
+                              +-----------------+              +----------+
+
+ 1st request : MISS  -> Squid fetches the page from node01, saves a copy
+ 2nd request : HIT   -> Squid answers from its own cache (node01 not touched)
+
+ Proof you can see in the browser:
+   - the page shows a timestamp made on node01; on a cache HIT it
+     does NOT change when you refresh
+   - DevTools -> Network -> Response Headers show "X-Cache: HIT"
+
+---------------------------------------------------------------------
+ 2. STEP 1 - node01 : ORIGIN WEB SERVER (the site to cache)
+---------------------------------------------------------------------
+
+ ssh node01
+
+ apt update
+ apt install -y apache2
+ a2enmod headers expires
+ systemctl enable --now apache2
+
+ # test page: timestamp is written ONCE when this command runs
+ cat > /var/www/html/cache-test.html <<EOF
+<html><body style="font-family:Arial;text-align:center;margin-top:60px">
+<h1>Squid Cache Test</h1>
+<h2>Origin server: node01</h2>
+<h2 style="color:blue">Page created at: $(date)</h2>
+<p>If this time does not change after refresh, you are seeing the Squid cache.</p>
+</body></html>
+EOF
+
+ # tell caches they may keep it for 5 minutes
+ cat > /etc/apache2/conf-available/cachehdr.conf <<'EOF'
+<FilesMatch "\.(html|css|js|png|jpg)$">
+    Header set Cache-Control "public, max-age=300"
+</FilesMatch>
+EOF
+ a2enconf cachehdr
+ systemctl reload apache2
+
+ curl -I localhost/cache-test.html     # must show Cache-Control: public, max-age=300
+ exit
+
+---------------------------------------------------------------------
+ 3. STEP 2 - controlplane : INSTALL SQUID
+---------------------------------------------------------------------
+
+ apt update
+ apt install -y squid
+ systemctl enable squid
+
+ cp /etc/squid/squid.conf /etc/squid/squid.conf.bak
+
+---------------------------------------------------------------------
+ 4. STEP 3 - SQUID CONFIGURATION
+---------------------------------------------------------------------
+
+ cat > /etc/squid/squid.conf <<'EOF'
+# ---- who may use the proxy ----
+acl localnet src 192.168.1.0/24
+acl SSL_ports port 443
+acl Safe_ports port 80
+acl Safe_ports port 443
+acl CONNECT method CONNECT
+
+# ---- blocked sites (used in Lab 3) ----
+acl blocked_sites dstdomain "/etc/squid/blocked.txt"
+
+http_access deny !Safe_ports
+http_access deny CONNECT !SSL_ports
+http_access deny blocked_sites
+http_access allow localhost
+http_access allow localnet
+http_access deny all
+
+# ---- port ----
+http_port 3128
+
+# ---- cache settings ----
+cache_mem 128 MB
+maximum_object_size_in_memory 1 MB
+cache_dir ufs /var/spool/squid 500 16 256
+maximum_object_size 50 MB
+refresh_pattern -i \.(jpg|png|gif|css|js)$ 1440 50% 10080
+refresh_pattern . 0 20% 4320
+
+# ---- identity / headers ----
+visible_hostname controlplane-squid
+EOF
+
+ cat > /etc/squid/blocked.txt <<'EOF'
+.facebook.com
+.tiktok.com
+EOF
+
+ squid -k parse            # must show no errors
+ squid -z                  # create cache directories
+ systemctl restart squid
+ systemctl status squid --no-pager
+ ss -tlnp | grep 3128
+
+ # firewall (only if ufw is active)
+ ufw allow 3128/tcp
+
+---------------------------------------------------------------------
+ 5. LAB 1 - SEE MISS THEN HIT (terminal)
+---------------------------------------------------------------------
+
+ # run on controlplane, request the page through the proxy twice
+ curl -sI -x http://localhost:3128 http://192.168.1.11/cache-test.html | grep -E "HTTP|X-Cache|Age"
+ curl -sI -x http://localhost:3128 http://192.168.1.11/cache-test.html | grep -E "HTTP|X-Cache|Age"
+
+ Expected:
+   1st:  X-Cache: MISS from controlplane-squid
+   2nd:  X-Cache: HIT from controlplane-squid   (and Age: N)
+
+ # watch the log live (open a 2nd terminal and run before the curls)
+ tail -f /var/log/squid/access.log
+
+ Log words:
+   TCP_MISS         fetched from node01
+   TCP_MEM_HIT      served from RAM cache
+   TCP_HIT          served from disk cache
+   TCP_DENIED       blocked by an ACL
+
+---------------------------------------------------------------------
+ 6. LAB 2 - SEE THE CACHE IN THE BROWSER
+---------------------------------------------------------------------
+
+ Firefox:
+   Settings -> search "proxy" -> Network Settings -> Manual proxy
+   HTTP Proxy: 192.168.1.10     Port: 3128
+   (leave HTTPS empty, tick "No proxy for": localhost)
+
+ Chrome / Edge (Windows):
+   Settings -> System -> Open proxy settings -> Manual proxy setup
+   Address: 192.168.1.10   Port: 3128
+
+ Then:
+   1. Open  http://192.168.1.11/cache-test.html
+      Note the "Page created at" time.
+   2. Press F12 -> Network tab -> tick "Disable cache" OFF.
+   3. Hard refresh with Ctrl+F5 several times.
+   4. Click the cache-test.html request -> Headers -> Response Headers:
+        X-Cache: HIT from controlplane-squid
+        Age: 37
+        Via: 1.1 controlplane-squid (squid/x.x)
+   5. The time on the page never changes. It is served by Squid,
+      not by node01.
+
+ Prove it by stopping the origin:
+   On node01:  systemctl stop apache2
+   Refresh browser -> page STILL loads (from Squid cache).
+   On node01:  systemctl start apache2
+
+ After 5 minutes (max-age=300) the copy expires; Squid asks node01
+ again and the time on the page changes.
+
+ NOTE: only plain http:// sites are cached. https:// is tunnelled
+ and not cached unless SSL-bump is configured (not part of this lab).
+
+---------------------------------------------------------------------
+ 7. LAB 3 - BLOCK WEBSITES
+---------------------------------------------------------------------
+
+ curl -sI -x http://localhost:3128 http://www.facebook.com | head -1
+ # expect: HTTP/1.1 403 Forbidden  (browser shows Squid ERROR page)
+
+ grep TCP_DENIED /var/log/squid/access.log | tail -3
+
+ Add another site:
+   echo ".example.org" >> /etc/squid/blocked.txt
+   squid -k reconfigure
+
+---------------------------------------------------------------------
+ 8. LAB 4 - CACHE STATISTICS AND MANAGEMENT
+---------------------------------------------------------------------
+
+ # hit / miss count from the log
+ grep -c HIT  /var/log/squid/access.log
+ grep -c MISS /var/log/squid/access.log
+
+ # cache size on disk
+ du -sh /var/spool/squid
+
+ # cache manager info (works from localhost)
+ apt install -y squidclient
+ squidclient -h 127.0.0.1 -p 3128 mgr:info | grep -iE "hits|cache size|requests"
+
+ # force a fresh copy (bypass cache once)
+ curl -sI -H "Cache-Control: no-cache" -x http://localhost:3128 http://192.168.1.11/cache-test.html | grep X-Cache
+
+ # clear the whole cache
+ systemctl stop squid
+ rm -rf /var/spool/squid/*
+ squid -z
+ systemctl start squid
+
+---------------------------------------------------------------------
+ 9. TROUBLESHOOTING
+---------------------------------------------------------------------
+
+ Browser says "proxy server is refusing connections"
+   - systemctl status squid ; ss -tlnp | grep 3128 ; ufw status
+
+ Squid ERROR page "Access Denied"
+   - your PC IP is not in "acl localnet". Change 192.168.1.0/24
+     to your real network, then:  squid -k reconfigure
+
+ Always MISS, never HIT
+   - check node01 headers: curl -I http://192.168.1.11/cache-test.html
+     (must not have no-store / private)
+   - reload with Ctrl+F5 sends no-cache from some browsers; use
+     normal refresh (F5) or the curl test
+
+ Squid fails to start
+   - squid -k parse     (shows config errors)
+   - journalctl -u squid --no-pager | tail -20
+   - squid -z           (if cache dir is missing)
+
+ Logs
+   /var/log/squid/access.log    every request (HIT/MISS)
+   /var/log/squid/cache.log     Squid errors and startup messages
+
+---------------------------------------------------------------------
+ 10. QUICK REVISION
+---------------------------------------------------------------------
+ Install   : apt install squid
+ Config    : /etc/squid/squid.conf
+ Port      : 3128
+ Check     : squid -k parse
+ Reload    : squid -k reconfigure
+ Restart   : systemctl restart squid
+ Cache dir : /var/spool/squid
+ Proof     : X-Cache: HIT, same timestamp on refresh, TCP_HIT in log
+
+=====================================================================
+ END OF FILE
+=====================================================================
 
 ***************************************************************************************************
 ***************************************************************************************************
