@@ -1,0 +1,187 @@
+======================================================================
+  COLLEGE LAB NOTES
+  SCENARIO: APACHE SERVER LOAD TESTING, MONITORING & CRON REPORTING
+======================================================================
+
+PURPOSE OF THIS LAB
+----------------------------------------------------------------------
+To understand how system admins:
+   1. Generate test traffic on their OWN server (safely, on localhost)
+   2. Monitor Apache logs for unusual activity
+   3. Automate monitoring using cron
+   4. Auto-generate and send/save a report
+
+NOTE: This lab only targets your OWN local test server (localhost).
+      It does NOT attack any real/external website. Scanning or
+      flooding a server you do not own is illegal, even "for practice".
+      That is why this lab is restricted to localhost only.
+
+======================================================================
+STEP 1: INSTALL REQUIRED TOOLS
+======================================================================
+
+    sudo dnf install httpd httpd-tools mailx -y
+    sudo systemctl enable --now httpd
+
+    httpd-tools   -> gives us "ab" (Apache Bench) for load testing
+    mailx         -> lets script send email reports
+
+Check Apache is running:
+
+    systemctl status httpd
+    curl http://localhost
+
+======================================================================
+STEP 2: SAMPLE SCRIPT 1 - SAFE LOAD TEST (simulated traffic)
+======================================================================
+
+File: load_test.sh
+
+----------------------------------------------------------------------
+#!/bin/bash
+# load_test.sh
+# Generates test traffic on OUR OWN local Apache server only.
+# -n = total requests, -c = concurrent requests
+
+echo "Starting load test on localhost..."
+ab -n 500 -c 20 http://localhost/ > /home/student/load_test_result.txt
+
+echo "Load test finished. Result saved to load_test_result.txt"
+----------------------------------------------------------------------
+
+Run it manually first to test:
+
+    chmod +x load_test.sh
+    ./load_test.sh
+
+This creates heavy (but harmless, local) traffic so the log monitor
+in Step 3 has something realistic to detect.
+
+======================================================================
+STEP 3: SAMPLE SCRIPT 2 - LOG MONITORING SCRIPT
+======================================================================
+
+File: monitor_apache.sh
+
+----------------------------------------------------------------------
+#!/bin/bash
+# monitor_apache.sh
+# Scans Apache access log for suspicious patterns
+# and writes a short report.
+
+LOGFILE="/var/log/httpd/access_log"
+REPORT="/home/student/apache_report_$(date +%F_%H-%M).txt"
+
+echo "===== APACHE MONITOR REPORT =====" > $REPORT
+echo "Date        : $(date)"            >> $REPORT
+echo "----------------------------------" >> $REPORT
+
+echo "Total requests today:" >> $REPORT
+grep "$(date +%d/%b/%Y)" $LOGFILE | wc -l >> $REPORT
+
+echo "" >> $REPORT
+echo "Top 5 IP addresses by request count:" >> $REPORT
+awk '{print $1}' $LOGFILE | sort | uniq -c | sort -nr | head -5 >> $REPORT
+
+echo "" >> $REPORT
+echo "Requests with error status (4xx/5xx):" >> $REPORT
+awk '$9 ~ /^[45]/ {print $1, $9}' $LOGFILE | sort | uniq -c | sort -nr | head -5 >> $REPORT
+
+echo "" >> $REPORT
+echo "Possible flood warning (IP with > 200 requests):" >> $REPORT
+awk '{print $1}' $LOGFILE | sort | uniq -c | sort -nr | awk '$1 > 200 {print $2 " -> " $1 " requests"}' >> $REPORT
+
+echo "Report generated: $REPORT"
+----------------------------------------------------------------------
+
+Run manually first:
+
+    chmod +x monitor_apache.sh
+    ./monitor_apache.sh
+    cat /home/student/apache_report_*.txt
+
+======================================================================
+STEP 4: SAMPLE SCRIPT 3 - MONITOR + EMAIL REPORT COMBINED
+======================================================================
+
+File: monitor_and_mail.sh
+
+----------------------------------------------------------------------
+#!/bin/bash
+# monitor_and_mail.sh
+# Runs the monitor script and emails the result.
+
+/home/student/monitor_apache.sh
+
+LATEST=$(ls -t /home/student/apache_report_*.txt | head -1)
+
+mail -s "Apache Daily Report - $(date +%F)" you@example.com < $LATEST
+
+echo "Report emailed successfully."
+----------------------------------------------------------------------
+
+(If no real mail server is set up in the lab, you can simply SAVE the
+report instead of emailing - that is fine for practice purposes.)
+
+======================================================================
+STEP 5: SCHEDULE IT USING CRON
+======================================================================
+
+Open crontab editor:
+
+    crontab -e
+
+Add this line to run the monitor+mail script every day at 8 AM:
+
+    0 8 * * *  /home/student/monitor_and_mail.sh
+
+OR, for quick testing, run every 5 minutes:
+
+    */5 * * * *  /home/student/monitor_and_mail.sh
+
+Save and exit. Check scheduled jobs:
+
+    crontab -l
+
+Check cron logs to confirm it actually ran:
+
+    grep CRON /var/log/cron
+
+======================================================================
+STEP 6: FULL LAB SCENARIO WALKTHROUGH (for understanding)
+======================================================================
+
+  1. Student sets up Apache server on localhost.
+  2. Student runs load_test.sh to simulate heavy traffic
+     (like many users hitting the site at once).
+  3. This traffic gets recorded in Apache's access_log.
+  4. monitor_apache.sh scans the log and finds:
+        - total hits
+        - busiest IP addresses
+        - error-heavy requests
+        - any IP crossing a "flood" threshold
+  5. cron runs monitor_and_mail.sh automatically every day/hour.
+  6. Admin receives/saves a report WITHOUT manually checking logs.
+
+  This demonstrates the real-world cycle:
+
+        TRAFFIC  -->  LOGGING  -->  MONITORING  -->  AUTOMATED REPORT
+
+  which is exactly what real server admins do to catch problems
+  (overload, bad IPs, attacks) early - just without us actually
+  performing any attack.
+
+======================================================================
+IMPORTANT NOTE FOR SUBMISSION
+======================================================================
+
+  - All testing is done on localhost / own VM only.
+  - "ab" (Apache Bench) is a standard, legal load-testing tool used
+    by real sysadmins, not a hacking tool.
+  - Never run load tests, scans, or scripts like this against any
+    website or server you do not own or have written permission for.
+  - This restriction is what makes it a safe & legal college lab.
+
+======================================================================
+END OF NOTES
+======================================================================
