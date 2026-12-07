@@ -1,0 +1,168 @@
+
+
+
+
+This 8085 assembly language program multiplies 05H by 04H using 
+repeated addition, storing the final result 14H (20 in decimal) in the
+Accumulator (A)—though it contains a syntax error on the second-to-last
+instruction.
+
+*******************************************************************************   https://www.sim8085.com/
+
+MVI A, 00H    ; Clear Accumulator (stores result)
+MVI B, 05H    ; Load multiplicand (05H) into Register B
+MVI C, 04H    ; Load multiplier/counter (04H) into Register C
+LOOP: ADD B   ; Add B to Accumulator (A = A + B)
+DCR C         ; Decrement counter C by 1
+JNZ LOOP      ; Jump to LOOP if C is not zero
+MOV D, A      ; Copy final result from A to Register D
+HLT           ; Halt execution
+
+
+
+
+
+
+    Loop Execution Trace
+    
+        • Pass 1: A = 00H + 05H = 05H | C becomes 03H (Not zero → Jump)
+        • Pass 2: A = 05H + 05H = 0AH | C becomes 02H (Not zero → Jump)
+        • Pass 3: A = 0AH + 05H = 0FH | C becomes 01H (Not zero → Jump)
+        • Pass 4: A = 0FH + 05H = 14H | C becomes 00H (Zero flag set → Exit loop)
+
+
+
+
+
+          
+          Line No.  Memory Address  Machine Codes  Source
+          -------------------------------------------------------------
+          1         0x0             3E 00          MVI A, 00H    ; Clear Accumulator (stores result)
+          2         0x2             06 05          MVI B, 05H    ; Load multiplicand (05H) into Register B
+          3         0x4             0E 04          MVI C, 04H    ; Load multiplier/counter (04H) into Register C
+          4         0x6             80             LOOP: ADD B   ; Add B to Accumulator (A = A + B)
+          5         0x7             0D             DCR C         ; Decrement counter C by 1
+          6         0x8             C2 06 00       JNZ LOOP      ; Jump to LOOP if C is not zero
+          7         0xB             57             MOV D, A      ; Copy final result from A to Register D
+          8         0xC             76             HLT           ; Halt execution
+          9                                        
+          
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8085 assembly program for 8-bit division using repeated subtraction,
+written in the exact same style as your multiplication code:
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+MVI A, 14H    ; Load dividend (14H = 20) into Accumulator
+MVI B, 05H    ; Load divisor (05H = 5) into Register B
+MVI C, 00H    ; Clear Register C to count the quotient
+LOOP: CMP B   ; Compare A with B (sets Carry flag if A < B)
+JC END        ; If A < B, subtraction is done; jump to END
+SUB B         ; Subtract divisor from dividend (A = A - B)
+INR C         ; Increment quotient counter C by 1
+JMP LOOP      ; Repeat the loop
+END: MOV D, A ; Store remainder in Register D (Quotient is in C)
+HLT           ; Halt execution
+
+
+            
+            
+            ========================================================================================================================
+            8085 DIVISION LOOP EXECUTION TRACE (14H / 05H  =>  20 / 5)
+            ========================================================================================================================
+            Stage / State          | Initial    | Pass 1     | Pass 2     | Pass 3     | Pass 4     | Pass 5 (Exit) | Final (END)
+            -----------------------+------------+------------+------------+------------+------------+---------------+--------------
+            Instruction Executed   | MVI setup  | SUB B,INR C| SUB B,INR C| SUB B,INR C| SUB B,INR C| CMP B, JC END | MOV D,A; HLT
+            Register A (Div/Rem)   | 14H (20)   | 0FH (15)   | 0AH (10)   | 05H (5)    | 00H (0)    | 00H (0)       | 00H (0)
+            Register B (Divisor)   | 05H (5)    | 05H (5)    | 05H (5)    | 05H (5)    | 05H (5)    | 05H (5)       | 05H (5)
+            Register C (Quotient)  | 00H (0)    | 01H (1)    | 02H (2)    | 03H (3)    | 04H (4)    | 04H (4)       | 04H (4)
+            Register D (Final Rem) | --         | --         | --         | --         | --         | --            | 00H (0)
+            Carry Flag (CY)        | --         | 0 (A >= B) | 0 (A >= B) | 0 (A >= B) | 0 (A == B) | 1 (A < B)     | 1
+            Action Taken           | Enter LOOP | JMP LOOP   | JMP LOOP   | JMP LOOP   | JMP LOOP   | JC END        | Halt
+            ========================================================================================================================
+            FINAL RESULT: Quotient (C) = 04H (4) | Remainder (D) = 00H (0)
+            ========================================================================================================================
+
+
+
+
+
+
+            
+            Line No.  Memory Address  Machine Codes  Source
+            -------------------------------------------------------------
+            1         0x0             3E 14          MVI A, 14H    ; Load dividend (14H = 20) into Accumulator
+            2         0x2             06 05          MVI B, 05H    ; Load divisor (05H = 5) into Register B
+            3         0x4             0E 00          MVI C, 00H    ; Clear Register C to count the quotient
+            4         0x6             B8             LOOP: CMP B   ; Compare A with B (sets Carry flag if A < B)
+            5         0x7             DA 0F 00       JC END        ; If A < B, subtraction is done; jump to END
+            6         0xA             90             SUB B         ; Subtract divisor from dividend (A = A - B)
+            7         0xB             0C             INR C         ; Increment quotient counter C by 1
+            8         0xC             C3 06 00       JMP LOOP      ; Repeat the loop
+            9         0xF             57             END: MOV D, A ; Store remainder in Register D (Quotient is in C)
+            10        0x10            76             HLT           ; Ha
+            
+            
+            
+            
+            
+
+
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+UNIT 3: BASIC COMPUTER ORGANIZATION AND DESIGN ..................... 8 LH
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+Specific Objectives:
+- Explain instruction codes.
+- Describe instruction format and instruction cycle.
+- Design component organization in basic computer.
+
+Contents:
+3.1 Instruction Codes
+3.2 Computer Registers
+3.3 Computer Instructions
+3.4 Timing and Control
+3.5 Instruction Cycle
+3.6 Input Output and Interrupt
+
+Practical Works:
+3.1 Circuit Design: Design of Basic Computer.
+3.2 Computer Program: Write program to illustrate fetch, decode and
+    execute instructions.
+
+
+
+
+
+
+
+
