@@ -1,0 +1,390 @@
+=====================================================================
+        COMPUTER NETWORKS - STUDENT ASSIGNMENT    
+=====================================================================
+
+Name: ____________________    Roll No: ____________
+Class: ___________________    Date: _______________
+Total Marks: 100              Time: 3 Hours
+Instructions: Write neatly by hand. Show all steps for numericals.
+=====================================================================
+
+
+
+Assigned Date        : 16 December 2026
+Submission Deadline  : 21 December 2026
+
+loose sheet paper ................
+
+
+
+
+
+SECTION A : SHORT QUESTIONS (20 x 1 = 20 Marks)
+---------------------------------------------------------------------
+          Q1.  Define a network. Give one example.
+          Q2.  What is an IPv4 address? How many bits does it have?
+          Q3.  Write the default subnet mask of Class A, B and C.
+          Q4.  What is the difference between a MAC address and an IP address?
+          Q5.  What is a subnet mask?
+          Q6.  Define VLSM.
+          Q7.  What is CIDR notation? Give an example.
+          Q8.  What is a default gateway?
+          Q9.  Write the private IP address ranges.
+          Q10. What is the purpose of a router?
+          Q11. Define error detection and error correction.
+          Q12. What is a parity bit?
+          Q13. What is CRC? Write its full form.
+          Q14. What is a generator polynomial?
+          Q15. Define flow control.
+          Q16. What is a sliding window?
+          Q17. What is a timeout in ARQ?
+          Q18. What is a piggybacked acknowledgement?
+          Q19. What is the difference between ACK and NAK?
+          Q20. Write the formula for the number of usable hosts in a subnet.
+
+
+
+
+
+
+
+SECTION B : LONG QUESTIONS (15 x 3 = 45 Marks)
+---------------------------------------------------------------------
+        Q21. Explain the structure of an IPv4 address with a neat diagram.
+        Q22. Explain the classes of IPv4 addresses (A, B, C, D, E) with
+             their ranges and uses.
+        Q23. What is subnetting? Explain its advantages and disadvantages.
+        Q24. Differentiate between FLSM and VLSM with examples.
+        Q25. Explain the step-by-step procedure of VLSM design.
+        Q26. Explain the CRC method of error detection with the
+             sender and receiver procedure.
+        Q27. Compare parity check, checksum and CRC.
+        Q28. Explain the working of the Stop and Wait protocol with
+             a timing diagram.
+        Q29. Explain the working of the Go-Back-N protocol with a
+             diagram showing a lost frame.
+        Q30. Explain the working of the Selective Repeat protocol with
+             a diagram showing a lost frame.
+        Q31. Compare Stop and Wait, Go-Back-N and Selective Repeat in a
+             table (window size, buffering, efficiency, retransmission).
+        Q32. Derive the efficiency of Stop and Wait: U = 1 / (1 + 2a).
+        Q33. Explain why the sender window size in Go-Back-N is 2^m - 1
+             and in Selective Repeat is 2^(m-1).
+        Q34. Explain the Data Link Layer and its main functions.
+        Q35. Explain the difference between connection-oriented and
+             connectionless service, with examples.
+        
+
+
+
+
+
+SECTION C : SUBNETTING NUMERICALS - VLSM (2 x 5 = 10 Marks)
+---------------------------------------------------------------------
+          Q36. A company has the network 192.168.10.0/24 and three departments:
+                  Sales      : 50 hosts
+                  HR         : 25 hosts
+                  IT         : 10 hosts
+               (a) Arrange the departments from the largest to the smallest.
+               (b) Find the subnet mask (CIDR) for each department.
+               (c) Find the network address, first host, last host and
+                   broadcast address of each subnet.
+               (d) Find the number of wasted addresses in each subnet.
+          
+          Q37. A college has the network 172.16.0.0/24 and three departments:
+                  Administration : 100 hosts
+                  Computer Lab   : 60 hosts
+                  Library        : 28 hosts
+               (a) Design the VLSM scheme (use /25, /26, /27 as needed).
+               (b) Show the network ID, host range and broadcast of each.
+               (c) Show the remaining unused address space.
+               (d) Draw the network diagram with a router and 3 LANs.
+          
+
+
+
+
+
+
+
+
+
+SECTION D : NUMERICAL PROBLEMS - (5 Questions x 3 = 15 Marks)
+---------------------------------------------------------------------
+          Q38. (CRC - Sender) Data = 1101011011, Generator = 10011
+               (x^4 + x + 1). Find the CRC remainder and the transmitted frame.
+          
+          Q39. (CRC - Receiver) The received frame is 11010110111110 and the
+               generator is 10011. Check whether the frame has an error. Then
+               flip the 5th bit from the left and check again.
+          
+          Q40. (Stop and Wait) Bandwidth = 1 Mbps, one-way propagation delay
+               = 20 ms, frame size = 1000 bits.
+               (a) Find the transmission time and a = Tp / Tt.
+               (b) Find the efficiency (utilization).
+               (c) Find the throughput.
+          
+          Q41. (Go-Back-N) Sender uses a 3-bit sequence number.
+               (a) Find the maximum sender window size.
+               (b) Frames 0 to 6 are sent, and frame 3 is lost. Show which
+                   frames are retransmitted and the total number of
+                   transmissions.
+               (c) Find the efficiency if the window is 7 and a = 3.
+          
+          Q42. (Selective Repeat) Sender uses a 4-bit sequence number.
+               (a) Find the maximum sender and receiver window sizes.
+               (b) Frames 0 to 7 are sent, and frames 2 and 5 are lost. Show
+                   the retransmissions and the total number of transmissions.
+               (c) Compare with Go-Back-N for the same loss pattern.
+
+
+
+
+
+
+
+
+
+
+
+
+SECTION E : CASE STUDIES (2 x 5 = 10 Marks)
+---------------------------------------------------------------------
+
+CASE STUDY 1 : "GreenValley University Network Design"
+---------------------------------------------------------------------
+Read the scenario carefully and answer the questions that follow.
+          
+           1. GreenValley University is building a new campus network.
+           2. The campus has three main buildings and one data center.
+           3. Building A is the Administration block.
+           4. Building B is the Computer Science and IT block.
+           5. Building C is the Library and Student Services block.
+           6. The data center hosts the servers for email, web and records.
+           7. The university has been assigned the block 10.20.0.0/22.
+           8. The network administrator must divide it using VLSM.
+           9. The Administration block needs 200 hosts (staff PCs, printers).
+          10. The Computer Science block needs 400 hosts (labs, WiFi).
+          11. The Library block needs 100 hosts (kiosks, scanners).
+          12. The data center needs 20 hosts (servers).
+          13. Four point-to-point router links also need addresses.
+          14. Each point-to-point link needs only 2 usable addresses.
+          15. The administrator wants to avoid wasting address space.
+          16. The routers in each building connect to a central core router.
+          17. The core router connects to the Internet through an ISP.
+          18. Users complain that file transfers between buildings are slow.
+          19. Wireless users in the Library report frequent disconnects.
+          20. The data center sees many corrupted packets at night.
+          21. An engineer finds a noisy cable near the power room.
+          22. The link layer uses CRC-32 to detect corrupted frames.
+          23. Corrupted frames are discarded by the receiver.
+          24. The sender must then retransmit the lost frames.
+          25. The link between Building B and the core is long (satellite-like
+              delay in a test setup).
+          26. Its propagation delay is high compared to the frame time.
+          27. Currently the link uses the Stop and Wait protocol.
+          28. The administrator observes very low link utilization.
+          29. A senior engineer suggests switching to Go-Back-N.
+          30. Another engineer suggests Selective Repeat instead.
+          31. Memory on the receiving router is limited.
+          32. The link has a high error rate during storms.
+          33. During storms, many frames are lost in each window.
+          34. The team must justify its choice with calculations.
+          35. The administrator also plans for future growth of 25 percent.
+          36. Each department wants to be on a separate subnet.
+          37. Security policy requires isolation between Administration
+              and Library.
+          38. A firewall will be placed at the core router.
+          39. Guest WiFi must be on its own small subnet of 60 hosts.
+          40. Documentation must list all network IDs and broadcasts.
+          
+                          Questions:
+                                 (a) Design the VLSM plan for 10.20.0.0/22 for all the departments
+                                     including the guest WiFi and the four point-to-point links.
+                                     Show the network ID, mask and range of each subnet.
+                                 (b) Explain why Stop and Wait gives low utilization on the long
+                                     link. Support your answer with the formula U = 1 / (1 + 2a).
+                                 (c) Which protocol would you choose, Go-Back-N or Selective Repeat,
+                                     for the stormy, high-error link with limited memory? Justify.
+                                 (d) Explain how CRC helps detect the corrupted frames at night
+                                     and what the receiver does next.
+                                 (e) Suggest 3 improvements to fix the slow transfers and WiFi issues.
+                          
+
+
+
+
+
+
+
+CASE STUDY 2 : "QuickMart Retail Chain - Branch Connectivity"
+---------------------------------------------------------------------
+Read the scenario carefully and answer the questions that follow.
+          
+           1. QuickMart is a retail chain with one head office and 3 branches.
+           2. The head office is in Kathmandu.
+           3. The branches are in Butwal, Pokhara and Biratnagar.
+           4. Each branch has a billing section, a stock section and an
+              office section.
+           5. The head office has been given the network 192.168.50.0/24 for
+              its own LAN only.
+           6. Each branch has been given the network 192.168.60.0/24,
+              192.168.61.0/24 and 192.168.62.0/24 respectively.
+           7. In Butwal, billing needs 60 hosts, stock needs 30 hosts and
+              office needs 12 hosts.
+           8. In Pokhara, billing needs 100 hosts, stock needs 20 hosts and
+              office needs 10 hosts.
+           9. In Biratnagar, billing needs 50 hosts, stock needs 50 hosts and
+              office needs 25 hosts.
+          10. The head office has IT 40 hosts, Finance 20 hosts and
+              Management 10 hosts.
+          11. All branches connect to the head office through leased lines.
+          12. The leased lines carry billing data in real time.
+          13. Billing frames must arrive without errors.
+          14. The data link layer uses CRC for error detection.
+          15. A generator polynomial x^3 + x + 1 is used in a test lab.
+          16. The trainees must perform the CRC by hand to understand it.
+          17. The branch router sends frames to the head office router.
+          18. The frame loss rate on the Biratnagar link is about 5 percent.
+          19. The Pokhara link is stable, but its delay is high.
+          20. The Butwal link has moderate delay and moderate loss.
+          21. The IT manager wants to compare three ARQ methods.
+          22. Stop and Wait is simple, but it wastes the bandwidth.
+          23. Go-Back-N is simpler than Selective Repeat at the receiver.
+          24. Selective Repeat needs a buffer and a more complex logic.
+          25. Billing terminals send a transaction as a single frame.
+          26. A lost ACK causes the sender to time out and resend.
+          27. The receiver may then get a duplicate frame.
+          28. Sequence numbers are used to detect the duplicates.
+          29. The team studies a window of 4 frames in a test.
+          30. In the test, frame 2 is lost and the ACKs are cumulative.
+          31. In another test, frame 1 and frame 3 are lost.
+          32. The team must count the retransmissions in each method.
+          33. Management wants a short report with a recommendation.
+          34. The report must include the IP plan for the Pokhara branch.
+          35. It must also show the CRC calculation for the test data.
+          36. The report must explain duplicate detection.
+          37. The budget does not allow a link upgrade.
+          38. The network must remain simple to maintain.
+          39. Staff are trained only on basic router configuration.
+          40. The final design must be approved by the IT manager.
+          
+          Questions:
+                     (a) Design the VLSM plan for the Pokhara branch 192.168.61.0/24
+                         (billing 100, stock 20, office 10). Show all ranges.
+                     (b) Compute the CRC for data 100100 using the generator 1011
+                         (x^3 + x + 1). Write the transmitted frame.
+                     (c) Window = 4 frames. Frame 2 is lost. Show how Go-Back-N and
+                         Selective Repeat each handle it and compare retransmissions.
+                     (d) Explain how a lost ACK causes a duplicate frame and how
+                         sequence numbers solve it.
+                     (e) Which ARQ method will you recommend for each of the 3 links
+                         (Butwal, Pokhara, Biratnagar)? Justify the choice.
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SECTION F : MULTIPLE CHOICE QUESTIONS (20 x 1 = 20 Marks)
+(Encircle the correct option)
+                  ---------------------------------------------------------------------
+                  Q1.  CRC is mainly used for:
+                       a) error correction       b) error detection
+                       c) encryption             d) compression
+                  
+                  Q2.  The window size of the sender in Stop and Wait is:
+                       a) 0      b) 1      c) 2      d) 7
+                  
+                  Q3.  The receiver window size in Go-Back-N is:
+                       a) 1      b) 2      c) 2^m      d) 2^(m-1)
+                  
+                  Q4.  With m-bit sequence numbers, the maximum sender window
+                       in Selective Repeat is:
+                       a) 2^m    b) 2^m - 1    c) 2^(m-1)    d) m
+                  
+                  Q5.  With m-bit sequence numbers, the maximum sender window
+                       in Go-Back-N is:
+                       a) 2^m    b) 2^m - 1    c) 2^(m-1)    d) m
+                  
+                  Q6.  The default subnet mask of a Class C address is:
+                       a) 255.0.0.0      b) 255.255.0.0
+                       c) 255.255.255.0  d) 255.255.255.255
+                  
+                  Q7.  The number of usable hosts in a /26 network is:
+                       a) 30     b) 62     c) 64     d) 126
+                  
+                  Q8.  The number of bits in an IPv4 address is:
+                       a) 16     b) 32     c) 48     d) 128
+                  
+                  Q9.  CRC is calculated at which layer?
+                       a) Physical   b) Data Link   c) Network   d) Transport
+                  
+                  Q10. To detect d bit errors, the minimum Hamming distance needed is:
+                       a) d      b) d + 1      c) 2d      d) 2d + 1
+                  
+                  Q11. Which of these is a private IP address?
+                       a) 8.8.8.8      b) 172.16.5.1
+                       c) 200.1.1.1    d) 130.5.5.5
+                  
+                  Q12. VLSM allows:
+                       a) only one mask in a network
+                       b) different masks for different subnets
+                       c) no subnetting
+                       d) only IPv6 subnetting
+                  
+                  Q13. The efficiency of Stop and Wait is:
+                       a) 1/(1 + a)    b) 1/(1 + 2a)    c) 1/(2 + a)    d) 2a/(1 + a)
+                  
+                  Q14. The broadcast address of 192.168.1.64/26 is:
+                       a) 192.168.1.95     b) 192.168.1.127
+                       c) 192.168.1.128    d) 192.168.1.255
+                  
+                  Q15. A single parity bit can detect:
+                       a) all errors             b) only even number of bit errors
+                       c) odd number of bit errors  d) no error
+                  
+                  Q16. Which protocol uses a cumulative acknowledgement?
+                       a) Stop and Wait   b) Go-Back-N
+                       c) Selective Repeat   d) None
+                  
+                  Q17. The subnet mask for /27 is:
+                       a) 255.255.255.192   b) 255.255.255.224
+                       c) 255.255.255.240   d) 255.255.255.248
+                  
+                  Q18. In Selective Repeat, only the ______ frame is retransmitted.
+                       a) all after the lost    b) first
+                       c) lost                  d) last
+                  
+                  Q19. The first octet range of Class B is:
+                       a) 1-126     b) 128-191     c) 192-223     d) 224-239
+                  
+                  Q20. The default gateway is usually the:
+                       a) DNS server     b) router interface
+                       c) switch port    d) hub
+                  
+
+
+
+=====================================================================
+                         END OF ASSIGNMENT
+=====================================================================
+
+
+
+
+
+
+
+
+
+
