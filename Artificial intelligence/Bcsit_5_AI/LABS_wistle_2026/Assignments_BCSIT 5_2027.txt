@@ -1,0 +1,377 @@
+..............................................................................
+                    STUDENT ASSIGNMENT
+                    ARTIFICIAL INTELLIGENCE (CMP 471)
+..............................................................................
+
+
+
+
+
+ASSIGNMENT INFORMATION
+.....................................
+
+Assignment Issue Date         : 16 December 2026
+Submission Deadline           : 21 December 2026  
+Submission Method             : HANDWRITTEN ONLY ---- Loose Paper
+Submission Type               : Individual Assignment
+Late Submission Policy        : NO LATE ASSIGNMENTS WILL BE ACCEPTED.
+
+
+
+
+
+INSTRUCTIONS
+..............................................................................
+1. Write all answers by hand. Number each answer as in this paper.
+2. Show all steps in calculations. Draw neat, labelled diagrams.
+3. Write algorithms as steps or pseudocode.
+4. Do not copy answers. Acknowledge any source used.
+
+
+
+
+
+
+
+
+
+..............................................................................
+SECTION A: SHORT QUESTIONS (Answer ALL 20)
+..............................................................................
+      
+      UNIT I: INTRODUCTION TO AI
+      ..............................................................................
+            1. State the Turing Test. What does a machine need to pass it?
+            2. Define a rational agent.
+            3. What do the letters in PEAS stand for? Give one example.
+            4. Differentiate between a fully observable and a partially observable
+               environment.
+            5. List any two application areas within the scope of AI.
+      
+      UNIT II: APPROACHES OF AI
+      ..............................................................................
+            6. When is a heuristic function called admissible?
+            7. Why is DFS not complete in infinite state spaces?
+            8. What is a plateau in hill-climbing search?
+            9. What does a cutoff mean in alpha-beta pruning?
+            10. Write the state-space components of the Travelling Salesman Problem
+                (TSP).
+      
+      UNIT III: KNOWLEDGE REPRESENTATION AND REASONING
+      ..............................................................................
+            11. What is unification in predicate logic?
+            12. Write the Modus Ponens rule with one example.
+            13. What is a valid argument in propositional logic?
+            14. Define a membership function in fuzzy logic.
+            15. What is Conjunctive Normal Form (CNF)?
+      
+      UNIT IV: LEARNING
+      ..............................................................................
+            16. What is overfitting in machine learning?
+            17. Write the sigmoid activation function and state its output range.
+            18. State the perceptron weight update rule.
+            19. What is the role of a fitness function in a genetic algorithm?
+            20. Differentiate between classification and regression.
+
+
+
+
+
+
+
+
+
+..............................................................................
+SECTION B: LONG QUESTIONS (Answer ALL 15)
+..............................................................................
+
+      UNIT II: APPROACHES OF AI
+      ..............................................................................
+            1. Differentiate uninformed and informed search. Give two algorithms of
+               each type with their strengths and weaknesses.
+            2. Formulate the TSP for 4 cities (A, B, C, D) with a distance table of
+               your choice. Show the state space and find the best tour.
+            3. Apply alpha-beta pruning to a two-level game tree. Root is MAX with
+               three MIN children. Leaves from left to right are:
+               (3, 5, 6), (9, 1, 2), (0, -1, 4).
+               Show the values and mark the pruned branches.
+      
+      
+      
+      UNIT III: KNOWLEDGE REPRESENTATION AND REASONING
+      ..............................................................................
+            4. Explain the main issues in knowledge representation with examples.
+            5. Prove by resolution using FOPL:
+               (a) All humans are mortal.
+               (b) Socrates is human.
+               Conclude: Socrates is mortal. Show clause conversion and unification.
+            6. Explain fuzzy logic. For A = {x1:0.2, x2:0.7, x3:1.0} and
+               B = {x1:0.5, x2:0.4, x3:0.8}, find A union B, A intersection B and the
+               complement of A.
+      
+      
+      
+      UNIT IV: LEARNING
+      ..............................................................................
+          7. Explain back-propagation learning with a labelled diagram and the
+             weight update equations.
+          8. Compare biological neurons and artificial neurons. Explain the
+             mathematical model of an ANN.
+          9. Explain reinforcement learning with agent, environment, state, action
+             and reward. Give two real applications.
+      
+      
+      
+      UNIT V: APPLICATIONS OF AI
+      ..............................................................................
+            10. Explain the components of an expert system and the steps in its
+                development.
+            11. Explain the steps of Natural Language Processing: lexical, syntactic,
+                semantic and pragmatic analysis. Use the sentence "The boy ate the
+                apple" as an example.
+            12. Explain the components of a machine vision system. Describe robot
+                sensors and effectors.
+      
+      
+      
+      UNIT VI: EMERGING TRENDS IN AI
+      ..............................................................................
+            13. Explain Generative AI. State its benefits and risks.
+            14. Explain Explainable AI and Ethical AI. Why are they needed?
+            15. Discuss how AI is integrated into any three of: healthcare, cyber
+                security, IoT, quantum computing.
+      
+      
+
+
+
+
+
+
+
+
+
+..............................................................................
+SECTION C: NUMERICAL QUESTIONS, UNIT IV 
+..............................................................................
+
+
+NUMERICAL 1: K-NEAREST NEIGHBORS
+..............................................................................
+Training data (X1 = study hours, X2 = sleep hours):
+
+     Record   X1   X2   Class
+       A       1    2    Fail
+       B       2    1    Fail
+       C       3    3    Fail
+       D       4    4    Fail
+       E       5    6    Pass
+       F       6    5    Pass
+       G       7    7    Pass
+    
+      New student: X1 = 5, X2 = 5.
+    
+          (a) Compute the Euclidean distance to all records.
+          (b) Predict the class for k = 1, k = 3 and k = 5.
+          (c) Does the prediction change with k? Explain why.
+
+
+
+
+
+
+
+NUMERICAL 2: NAIVE BAYES
+..............................................................................
+     No.   Outlook   Wind     Play
+      1    Sunny     Weak     Yes
+      2    Sunny     Strong   No
+      3    Rain      Weak     Yes
+      4    Rain      Strong   No
+      5    Sunny     Weak     Yes
+      6    Rain      Weak     Yes
+      7    Sunny     Strong   No
+      8    Rain      Strong   Yes
+    
+    
+        (a) Find the priors P(Yes) and P(No).
+        (b) Find all conditional probabilities.
+        (c) Classify the new day: Outlook = Sunny, Wind = Strong.
+        (d) Redo (c) with Laplace smoothing (add 1). Compare both results.
+        
+
+
+
+
+
+
+NUMERICAL 3: BAYES' THEOREM
+..............................................................................
+    A disease affects 2% of a population. A test detects it correctly 95% of
+    the time (sensitivity). It gives a false positive for 8% of healthy people.
+    
+          (a) Find P(Positive) using total probability.
+          (b) Find P(Disease | Positive) using Bayes' theorem.
+          (c) A second independent test also comes back positive. Update the
+              probability from your answer in (b).
+          (d) Explain why the result in (b) is lower than most people expect.
+
+
+
+
+
+
+
+
+
+
+
+..............................................................................
+SECTION D: CASE STUDIES (Answer ALL 9)
+..............................................................................
+
+UNIT II CASE STUDIES
+..............................................................................
+
+CASE II-1: 3x3 MAZE ROBOT
+------------------------
+A robot starts at the top-left cell S of a 3x3 grid and must reach the
+bottom-right cell G. Cells (1,2) and (2,2) are blocked. Moves are
+up, down, left and right.
+      (a) Define the state, operators and goal test.
+      (b) Draw the search tree up to the goal using BFS.
+      (c) Find the number of steps in the shortest path.
+      (d) Suggest a heuristic for A* and check if it is admissible.
+
+
+
+CASE II-2: EXAM TIMETABLE AS A CSP
+------------------------------------------------
+A college must schedule 4 exams (Maths, Physics, AI, Databases) in 3 slots
+(S1, S2, S3). Maths and Physics share students. AI and Databases share
+students. Physics and AI share students. Shared exams cannot be in the
+same slot.
+        (a) Define the variables, domains and constraints.
+        (b) Draw the constraint graph.
+        (c) Solve using backtracking and show each assignment.
+        (d) State the minimum number of slots needed.
+
+
+
+
+CASE II-3: TIC-TAC-TOE MOVE SELECTION
+------------------------------------------------
+In a Tic-Tac-Toe game, X (MAX) is to move. Board:
+        X | O | X
+        - | O | -
+        - | - | -
+
+
+    (a) List the legal moves for X.
+    (b) Draw the game tree for two plies. Use utility +1 (X wins),
+        -1 (O wins), 0 (draw or unknown).
+    (c) Use minimax to choose the best move.
+    (d) State how alpha-beta pruning reduces the work.
+
+
+
+
+
+
+
+
+UNIT III CASE STUDIES
+..............................................................................
+
+CASE III-1: LOAN APPROVAL EXPERT SYSTEM
+------------------------------------------------
+A bank builds a rule-based system for loan approval using these facts:
+income, credit history, existing loans and employment.
+
+      (a) Write at least 5 IF-THEN rules.
+      (b) Show forward chaining for a customer with good credit history and
+          stable employment.
+      (c) Show backward chaining for the goal "approve loan".
+      (d) Explain how the system should justify its decision.
+
+
+
+
+CASE III-2: FAMILY RELATIONS IN FOPL
+------------------------------------------------
+Given: Ram is the father of Shyam. Shyam is the father of Hari.
+
+      (a) Write both facts as FOPL predicates.
+      (b) Write a rule for "grandfather".
+      (c) Prove Grandfather(Ram, Hari) using resolution with unification.
+      (d) Represent the same family in a semantic network.
+
+
+
+
+
+CASE III-3: SPAM FILTER WITH BAYESIAN REASONING
+------------------------------------------------
+Of all emails, 30% are spam. The word "offer" appears in 60% of spam and
+5% of non-spam emails.
+      (a) Draw a Bayesian network with nodes Spam and Offer.
+      (b) Write the conditional probability table.
+      (c) Find P(Spam | Offer).
+      (d) Explain how adding more words changes the belief.
+
+
+
+
+
+
+UNIT IV CASE STUDIES
+..............................................................................
+
+CASE IV-1: PERCEPTRON FOR THE AND GATE
+------------------------------------------------
+A perceptron has weights w1 = 0, w2 = 0, bias b = 0, learning rate = 1,
+and a step activation (output 1 if sum >= 0, else 0).
+      (a) Train it for one full epoch on the AND truth table.
+      (b) Show the weights and bias after each input.
+      (c) Continue until it learns the AND gate.
+      (d) Explain why the same perceptron cannot learn XOR.
+
+
+
+
+CASE IV-2: DECISION TREE FOR A MOVIE CLUB
+------------------------------------------------
+ No.   Genre    Weekend   Watch
+  1    Action   Yes       Yes
+  2    Action   No        Yes
+  3    Drama    Yes       Yes
+  4    Drama    No        No
+  5    Comedy   No        No
+  6    Comedy   Yes       Yes
+
+      (a) Find the entropy of the Watch column.
+      (b) Find the information gain of Genre and of Weekend.
+      (c) Choose the root attribute and draw the tree.
+      (d) Predict for: Genre = Drama, Weekend = No.
+
+
+
+
+CASE IV-3: GENETIC ALGORITHM FOR f(x) = x^2 + 1
+------------------------------------------------
+Use 4-bit chromosomes and the initial population:
+1001, 0110, 1100, 0011
+
+      (a) Decode each chromosome and calculate its fitness.
+      (b) Find the roulette-wheel selection probabilities.
+      (c) Perform single-point crossover between the two fittest chromosomes
+          at position 2.
+      (d) Apply one mutation and report the new fitness. State a stopping
+          condition.
+
+
+
+
+
+
+
