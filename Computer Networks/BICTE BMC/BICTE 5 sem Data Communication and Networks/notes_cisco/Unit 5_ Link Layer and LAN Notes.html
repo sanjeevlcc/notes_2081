@@ -1,0 +1,667 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=claude:viewport-fit-sides content=cover><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>.md-table{overflow-x:auto}@media print{.md-table{overflow-x:visible}}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-inline-start:22px}ul{list-style:disc}ol{list-style:decimal}li[dir]{text-align:start}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-inline-start:2px solid var(--md-rule);padding-inline-start:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}[dir=rtl] pre{direction:ltr;text-align:left}[dir=rtl] code{direction:ltr;unicode-bidi:isolate}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:start;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>📘 UNIT 5: THE LINK LAYER AND LAN — Quick Notes</h1>
+<p><strong>Lecture hours:</strong> 6 + 6</p>
+<p><strong>Objectives:</strong> ① Link-layer protocols &amp; services ② Error detection/correction ③ DHCP, Ethernet, VLANs</p>
+<hr>
+<h2>5.1 Introduction to the Link Layer</h2>
+<p><strong>Link layer = moves a datagram over ONE link (hop-to-hop)</strong> between adjacent nodes (host ↔ switch ↔ router).</p>
+<ul>
+<li><strong>Node</strong> = host, router, switch, AP</li>
+<li><strong>Link</strong> = communication channel between adjacent nodes (wired, wireless, LAN)</li>
+<li><strong>Frame</strong> = link-layer packet (encapsulates the IP datagram)</li>
+</ul>
+<pre><code> Laptop ──(Wi-Fi)── AP ──(Ethernet)── Switch ──(Ethernet)── Router ──(fiber)── ISP
+        └ link 1 ┘      └── link 2 ──┘          └── link 3 ──┘      └ link 4 ┘
+   Each link may use a DIFFERENT link-layer protocol (Wi-Fi, Ethernet, PPP…)
+</code></pre>
+<p>🚗 <strong>Analogy:</strong> Trip from Kathmandu → Butwal: bus (link 1), plane (link 2), taxi (link 3). Traveler = datagram, each transport segment = link, each transport mode = link protocol.</p>
+<h3>5.1.1 Services of the Link Layer</h3>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Framing</strong></td>
+<td>Wrap datagram in a frame (header + trailer)</td>
+</tr>
+<tr>
+<td><strong>Link access (MAC)</strong></td>
+<td>Who may transmit on a shared medium</td>
+</tr>
+<tr>
+<td><strong>Reliable delivery</strong></td>
+<td>ACK/retransmit (mostly on wireless, rare on wired)</td>
+</tr>
+<tr>
+<td><strong>Flow control</strong></td>
+<td>Pace sender ↔ receiver</td>
+</tr>
+<tr>
+<td><strong>Error detection</strong></td>
+<td>Parity, checksum, CRC</td>
+</tr>
+<tr>
+<td><strong>Error correction</strong></td>
+<td>Fix bits without retransmission</td>
+</tr>
+<tr>
+<td><strong>Half/full duplex</strong></td>
+<td>One-way-at-a-time or both</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Where it lives:</strong> in the <strong>NIC (network adapter)</strong>, hardware + software + firmware.</p>
+<pre><code> Sender NIC                            Receiver NIC
+┌──────────────────┐                  ┌──────────────────┐
+│ datagram         │                  │ datagram         │
+│ + header + CRC   │ ═══ frame ═══►   │ check CRC, strip │
+└──────────────────┘                  └──────────────────┘
+</code></pre>
+<hr>
+<h2>5.2 Error Detection &amp; Correction</h2>
+<p>Sender adds <strong>EDC bits</strong> (redundancy) to data <strong>D</strong>. Receiver checks → detects (not always 100%) errors.</p>
+<pre><code> [ D: data bits ][ EDC bits ]  →  channel (may flip bits)  →  check
+</code></pre>
+<p>More redundancy = better detection, more overhead.</p>
+<h3>5.2.1 Parity Checks</h3>
+<p><strong>Single-bit even parity:</strong> add 1 bit so total number of 1's is <strong>even</strong>.</p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>#1's</th>
+<th>Parity bit</th>
+<th>Sent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1011001</td>
+<td>4</td>
+<td>0</td>
+<td>1011001<strong>0</strong></td>
+</tr>
+<tr>
+<td>1110000</td>
+<td>3</td>
+<td>1</td>
+<td>1110000<strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>❌ Detects only an <strong>odd</strong> number of bit errors (2 flips cancel out!).</p>
+<p><strong>2-D parity</strong> → can <strong>detect AND correct a single-bit error</strong>:</p>
+<pre><code>         c1 c2 c3 c4 c5 | row parity
+  r1      1  0  1  0  1 |   1
+  r2      1  1  1  1  0 |   0
+  r3      0  1 [0] 1  0 |   1  ← bit flipped (was 1)
+  r4      0  0  1  0  1 |   0
+ ─────────────────────────
+ col par  0  0  0  0  0 |   0
+              ↑                
+     Row r3 parity wrong + column c3 parity wrong  →  error at (r3,c3) → flip it back ✅
+</code></pre>
+<p><strong>FEC (Forward Error Correction):</strong> correct errors at receiver without resending (good for real-time audio/video).</p>
+<h3>5.2.2 Checksum Methods</h3>
+<p>Used mostly at <strong>transport layer</strong> (TCP/UDP/IP). Treat data as 16-bit words → add → 1's complement.</p>
+<pre><code>  0110011001100110
++ 0101010101010101
++ 0000111100001111
+= 1100101011001010  (sum)
+  0011010100110101  ← checksum (complement of sum)
+Receiver: sum + checksum = 1111111111111111 ✅
+</code></pre>
+<p>Simple/fast (software) but weaker than CRC.</p>
+<h3>5.2.3 Cyclic Redundancy Check (CRC)</h3>
+<p>Very powerful, used in <strong>Ethernet, Wi-Fi, PPP</strong> (hardware).</p>
+<ul>
+<li>Choose generator <strong>G</strong> (r+1 bits). Compute <strong>R</strong> (r bits) such that <strong>D·2ʳ XOR R</strong> is divisible by G (modulo-2 arithmetic).</li>
+<li><strong>Detects</strong> all burst errors ≤ r bits.</li>
+</ul>
+<p><strong>Example:</strong> D = <code>101110</code>, G = <code>1001</code> (r = 3)</p>
+<pre><code>D·2³ = 101110000
+
+  1011 ⊕ 1001 = 0010   → bring down bits...
+  ... (XOR division, no borrows) ...
+  Remainder R = 011
+
+Transmitted frame = D + R = 101110 011
+</code></pre>
+<p>Receiver divides received bits by G: <strong>remainder 0 → OK</strong>, otherwise → error.</p>
+<pre class="mermaid">flowchart LR
+    D[&#34;Data D&#34;] --&gt; S[&#34;D × 2^r&#34;] --&gt; DIV[&#34;÷ G (mod-2)&#34;] --&gt; R[&#34;Remainder R&#34;]
+    R --&gt; TX[&#34;Send D + R&#34;] --&gt; RX[&#34;Receiver ÷ G&#34;] --&gt; CHK{&#34;Remainder 0?&#34;}
+    CHK -- Yes --&gt; OK[&#34;Accept ✅&#34;]
+    CHK -- No --&gt; BAD[&#34;Discard ❌&#34;]
+</pre>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Strength</th>
+<th>Overhead</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parity</td>
+<td>Weak</td>
+<td>1 bit</td>
+<td>Memory, serial</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>Medium</td>
+<td>16 bits</td>
+<td>TCP/UDP/IP</td>
+</tr>
+<tr>
+<td><strong>CRC</strong></td>
+<td><strong>Strong</strong></td>
+<td>16/32 bits</td>
+<td><strong>Ethernet, Wi-Fi</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2>5.3 Multiple Access Links &amp; Protocols</h2>
+<p>Two link types: <strong>point-to-point</strong> (PPP, switched Ethernet) vs <strong>broadcast / shared medium</strong> (old Ethernet, Wi-Fi, cable).</p>
+<p><strong>Problem:</strong> 2+ nodes transmit at once → <strong>collision</strong>.
+<strong>MAC protocol</strong> = rules for who sends when. Ideal for rate R: one node → R; M nodes → R/M each; decentralized; simple.</p>
+<pre class="mermaid">flowchart TD
+    MAC[MAC Protocols] --&gt; CP[&#34;Channel Partitioning&lt;br/&gt;TDMA, FDMA, CDMA&#34;]
+    MAC --&gt; RA[&#34;Random Access&lt;br/&gt;ALOHA, CSMA, CSMA/CD&#34;]
+    MAC --&gt; TT[&#34;Taking Turns&lt;br/&gt;Polling, Token passing&#34;]
+</pre>
+<h3>5.3.1 Channel Partitioning</h3>
+<pre><code>TDMA (time slots)          FDMA (frequency bands)
+ time →                     freq ↑
+┌──┬──┬──┬──┬──┬──┐        ┌──────────┐ f3  User C
+│A │B │C │A │B │C │        ├──────────┤ f2  User B
+└──┴──┴──┴──┴──┴──┘        ├──────────┤ f1  User A
+ each user: own slot        └──────────┘
+</code></pre>
+<ul>
+<li><strong>TDMA:</strong> each station gets fixed slot per round. ✅ No collision ❌ Idle slots wasted.</li>
+<li><strong>FDMA:</strong> each station gets a frequency band (like FM radio). ❌ Unused band wasted.</li>
+<li><strong>CDMA:</strong> each station uses a unique <strong>code</strong>; many transmit simultaneously (used in 3G).</li>
+</ul>
+<h3>5.3.2 Random Access Protocols</h3>
+<p>On collision → <strong>wait random time → retry</strong>.</p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Idea</th>
+<th>Max efficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pure ALOHA</strong></td>
+<td>Send any time</td>
+<td>≈ <strong>18%</strong> (1/2e)</td>
+</tr>
+<tr>
+<td><strong>Slotted ALOHA</strong></td>
+<td>Send only at slot start</td>
+<td>≈ <strong>37%</strong> (1/e)</td>
+</tr>
+<tr>
+<td><strong>CSMA</strong></td>
+<td><strong>Listen before talk</strong></td>
+<td>Better</td>
+</tr>
+<tr>
+<td><strong>CSMA/CD</strong></td>
+<td>+ <strong>Collision Detection</strong> (Ethernet)</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>CSMA/CA</strong></td>
+<td>+ Collision <strong>Avoidance</strong> (Wi-Fi)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>CSMA/CD algorithm (Ethernet):</strong></p>
+<pre class="mermaid">flowchart TD
+    A[&#34;Frame ready&#34;] --&gt; B{&#34;Channel idle?&#34;}
+    B -- No --&gt; B
+    B -- Yes --&gt; C[&#34;Transmit &amp; listen&#34;]
+    C --&gt; D{&#34;Collision detected?&#34;}
+    D -- No --&gt; E[&#34;Done ✅&#34;]
+    D -- Yes --&gt; F[&#34;Send jam signal&#34;]
+    F --&gt; G[&#34;Binary exponential backoff&#34;]
+    G --&gt; B
+</pre>
+<p><strong>Binary exponential backoff:</strong> after the <em>m-th</em> collision, pick <strong>K ∈ {0, 1, …, 2ᵐ−1}</strong>, wait <strong>K × 512 bit-times</strong>.
+<em>Example:</em> 3rd collision → K from {0…7}. More collisions → larger wait range.</p>
+<h3>5.3.3 Taking-Turns Protocols</h3>
+<pre><code>Polling:                       Token passing:
+      Master                        ┌─► A ─► B ─┐
+     ╱  │  ╲   &#34;may I send?&#34;        │           ▼
+    A   B   C                       └── D ◄── C ◄┘   (token circulates)
+</code></pre>
+<ul>
+<li><strong>Polling:</strong> master asks each node in turn. ❌ Polling delay, master = single point of failure (Bluetooth).</li>
+<li><strong>Token passing:</strong> token frame rotates; only holder sends (FDDI, Token Ring). ❌ Token loss/failure.</li>
+</ul>
+<h3>5.3.4 DOCSIS — Cable Internet Access</h3>
+<p><strong>DOCSIS</strong> = Data Over Cable Service Interface Specification.</p>
+<pre><code> Home PC ─ Cable modem ═══ coax/fiber (HFC) ═══ CMTS ═══ ISP/Internet
+                      ◄── downstream (broadcast, FDM channels)
+                      ──► upstream  (TDMA slots + random access request)
+</code></pre>
+<ul>
+<li><strong>CMTS</strong> (Cable Modem Termination System) at the ISP headend.</li>
+<li><strong>Downstream:</strong> many FDM channels, CMTS → modems (no collision, only CMTS sends).</li>
+<li><strong>Upstream:</strong> FDM channels split into <strong>TDMA mini-slots</strong>. Modems send <strong>request in random-access slots</strong> (may collide, use backoff); CMTS replies with a <strong>MAP</strong> message granting slots.</li>
+<li>➡ Combines <strong>channel partitioning + random access</strong>.</li>
+</ul>
+<hr>
+<h2>5.4 Switched Local Area Networks</h2>
+<h3>5.4.1 Link-Layer Addressing &amp; ARP</h3>
+<p><strong>MAC address:</strong> 48 bits, burned in NIC, <strong>flat</strong> (not hierarchical), unique.
+Format: <code>1A-2F-BB-76-09-AD</code> (hex). <strong>Broadcast:</strong> <code>FF-FF-FF-FF-FF-FF</code>.</p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>IP address</strong></th>
+<th><strong>MAC address</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer</td>
+<td>Network</td>
+<td>Link</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>32 bit (IPv4)</td>
+<td>48 bit</td>
+</tr>
+<tr>
+<td>Hierarchical?</td>
+<td>Yes (like postal address)</td>
+<td>No (like national ID)</td>
+</tr>
+<tr>
+<td>Changes?</td>
+<td>Yes, with network</td>
+<td>No (fixed to NIC)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>ARP (Address Resolution Protocol):</strong> IP → MAC <strong>within the same subnet</strong>.</p>
+<pre class="mermaid">sequenceDiagram
+    participant A as A (IP 111.1.1.1)
+    participant LAN as LAN (broadcast)
+    participant B as B (IP 111.1.1.2)
+    A-&gt;&gt;LAN: ARP Request: &#34;Who has 111.1.1.2?&#34; (dest FF-FF-FF-FF-FF-FF)
+    LAN-&gt;&gt;B: delivered to all
+    B--&gt;&gt;A: ARP Reply: &#34;I am 111.1.1.2, MAC 49-BD-D2-C7-56-2A&#34; (unicast)
+    Note over A: stores in ARP table (TTL ~20 min)
+</pre>
+<p><strong>Sending to another subnet:</strong> A → <strong>router's MAC</strong> (IP dest stays final host; MAC dest = first-hop router). Router re-frames for next link.</p>
+<pre><code> A ─────► R ─────► B       IP:  src=A  dst=B  (unchanged)
+ MAC: A→R        MAC: R→B   (changes at every hop)
+</code></pre>
+<h3>5.4.2 Ethernet</h3>
+<p>Dominant wired LAN. Simple, cheap, fast (10 Mbps → 100 Gbps+). Evolved: <strong>bus (coax, hub)</strong> → <strong>star with switch</strong> (today).</p>
+<p><strong>Ethernet Frame:</strong></p>
+<pre><code>┌──────────┬──────┬──────┬──────┬────────────────┬─────┐
+│ Preamble │ Dest │ Src  │ Type │     Data       │ CRC │
+│  8 B     │ MAC  │ MAC  │ 2 B  │  46 – 1500 B   │ 4 B │
+│          │ 6 B  │ 6 B  │      │ (payload / MTU)│     │
+└──────────┴──────┴──────┴──────┴────────────────┴─────┘
+</code></pre>
+<ul>
+<li><strong>Preamble:</strong> 7 bytes <code>10101010</code> + 1 byte <code>10101011</code> → sync clocks.</li>
+<li><strong>Type:</strong> upper-layer protocol (0x0800 = IPv4, 0x0806 = ARP).</li>
+<li><strong>CRC:</strong> error detection → bad frame dropped.</li>
+<li><strong>Min frame = 64 B</strong>, <strong>max = 1518 B</strong>.</li>
+<li><strong>Connectionless &amp; unreliable:</strong> no handshake, no ACK.</li>
+</ul>
+<p><strong>Ethernet standards:</strong> 10BASE-T (twisted pair, 10 Mbps), 100BASE-TX (Fast), 1000BASE-T (Gigabit), 10GBASE-… (fiber).</p>
+<h3>5.4.3 Link-Layer Switches</h3>
+<p><strong>Switch = smart device:</strong> forwards frames based on <strong>MAC addresses</strong>, <strong>transparent</strong> (hosts unaware), <strong>plug-and-play</strong>, <strong>self-learning</strong>, <strong>full duplex</strong> → <strong>no collisions</strong>.</p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>OSI Layer</th>
+<th>Forwards using</th>
+<th>Collisions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hub</td>
+<td>1</td>
+<td>Nothing (repeats to all)</td>
+<td>Shared domain ❌</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td>2</td>
+<td><strong>MAC address</strong></td>
+<td>Separate per port ✅</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>3</td>
+<td>IP address</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Switch table:</strong> <code>(MAC address, Port, TTL)</code></p>
+<p><strong>Self-learning example:</strong></p>
+<pre><code> Hosts: A─p1   B─p2   C─p3   D─p4        Table starts EMPTY
+
+ 1) A → D: switch learns &#34;A is on p1&#34;. D unknown → FLOOD to p2,p3,p4
+ 2) D → A: switch learns &#34;D is on p4&#34;. A known → forward only to p1
+ 3) A → D: now D known → forward only to p4  ✅
+</code></pre>
+<pre class="mermaid">flowchart TD
+    F[&#34;Frame arrives on port X&#34;] --&gt; L[&#34;Learn: src MAC → port X&#34;]
+    L --&gt; Q{&#34;Dest MAC in table?&#34;}
+    Q -- No --&gt; FL[&#34;Flood to all ports except X&#34;]
+    Q -- &#34;Yes, port = X&#34; --&gt; DR[&#34;Drop (same segment)&#34;]
+    Q -- &#34;Yes, port = Y&#34; --&gt; FW[&#34;Forward to port Y&#34;]
+</pre>
+<h3>5.4.4 Virtual LANs (VLANs)</h3>
+<p><strong>Problem with a single LAN:</strong> no traffic isolation (broadcast storms), inefficient switch use, users moving between departments.</p>
+<p><strong>VLAN:</strong> one physical switch behaves like <strong>several logical switches</strong>. Ports grouped by VLAN ID.</p>
+<pre><code> ONE physical switch                    Result:
+┌──────────────────────────┐        VLAN 10 (CS):    ports 1-4
+│ 1  2  3  4 │ 5  6  7  8  │        VLAN 20 (EE):    ports 5-8
+│  VLAN 10   │   VLAN 20   │        Broadcast stays INSIDE the VLAN
+└──────────────────────────┘        Cross-VLAN traffic → needs a ROUTER
+</code></pre>
+<p><strong>Trunk port:</strong> one link carries traffic of <strong>many VLANs</strong> between switches. Frames get an <strong>802.1Q tag (4 bytes)</strong> with VLAN ID.</p>
+<pre><code> Switch 1 [VLAN10 VLAN20] ═══ TRUNK (tagged frames) ═══ [VLAN10 VLAN20] Switch 2
+ Ethernet frame:  Dest | Src | [802.1Q TAG: VLAN ID] | Type | Data | CRC
+</code></pre>
+<p>✅ Security, traffic isolation, easy management, flexible grouping.</p>
+<hr>
+<h2>5.5 A Day in the Life of a Web Page Request</h2>
+<p><strong>Scenario:</strong> Student plugs laptop into campus network and opens <code>www.google.com</code>.</p>
+<pre class="mermaid">sequenceDiagram
+    participant L as Laptop
+    participant R as Gateway Router
+    participant D as DNS Server
+    participant W as Web Server
+    Note over L,R: 1. DHCP (get IP, gateway, DNS, mask)
+    L-&gt;&gt;R: DHCP Discover (broadcast, UDP 67)
+    R--&gt;&gt;L: DHCP Offer → Request → ACK
+    Note over L,R: 2. ARP (find router MAC)
+    L-&gt;&gt;R: ARP Request (who has gateway IP?)
+    R--&gt;&gt;L: ARP Reply (MAC)
+    Note over L,D: 3. DNS lookup
+    L-&gt;&gt;D: DNS Query www.google.com
+    D--&gt;&gt;L: DNS Reply: IP address
+    Note over L,W: 4. TCP + HTTP
+    L-&gt;&gt;W: SYN
+    W--&gt;&gt;L: SYN-ACK
+    L-&gt;&gt;W: ACK
+    L-&gt;&gt;W: HTTP GET /
+    W--&gt;&gt;L: HTTP 200 OK + page
+</pre>
+<h3>5.5.1 DHCP, UDP, IP &amp; Ethernet</h3>
+<p><strong>DHCP = Dynamic Host Configuration Protocol</strong> → auto-assigns IP address, subnet mask, default gateway, DNS server. (<strong>DORA</strong> process)</p>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Message</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D</strong></td>
+<td>Discover</td>
+<td>Client broadcast: src <code>0.0.0.0:68</code> → dst <code>255.255.255.255:67</code></td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>Offer</td>
+<td>Server proposes IP + lease time</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Request</td>
+<td>Client accepts one offer</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>ACK</td>
+<td>Server confirms</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Runs over <strong>UDP</strong> (server port <strong>67</strong>, client port <strong>68</strong>).</li>
+<li>DHCP message → UDP segment → IP datagram → Ethernet frame (dest MAC = <code>FF-FF-FF-FF-FF-FF</code>).</li>
+<li>Router (running DHCP server) replies; laptop now knows <strong>IP, gateway, DNS, mask</strong>.</li>
+</ul>
+<h3>5.5.2 DNS and ARP</h3>
+<ul>
+<li>Browser needs IP of <code>www.google.com</code> → creates <strong>DNS query</strong> (UDP, port 53).</li>
+<li>To send outside subnet, frame goes to the <strong>gateway router's MAC</strong> → laptop runs <strong>ARP</strong> for gateway IP first.</li>
+<li>Gateway replies with its MAC → laptop sends the DNS query frame to the router.</li>
+</ul>
+<h3>5.5.3 Intra-Domain Routing to the DNS Server</h3>
+<ul>
+<li>Router forwards the datagram using its <strong>forwarding table</strong>, built by intra-domain protocols (<strong>RIP, OSPF</strong>, and <strong>BGP</strong> between ISPs).</li>
+<li>Reaches the <strong>DNS server</strong> (could be in ISP). DNS server may query root → TLD → authoritative servers.</li>
+<li>DNS reply returns with the <strong>IP of <a href="http://www.google.com">www.google.com</a></strong>.</li>
+</ul>
+<h3>5.5.4 Web Client-Server Interaction: TCP and HTTP</h3>
+<ol>
+<li>Browser creates a <strong>TCP socket</strong> → <strong>3-way handshake</strong> (SYN, SYN-ACK, ACK) with web server (port 80/443).</li>
+<li>Sends <strong>HTTP GET</strong> request.</li>
+<li>Server returns <strong>HTTP response</strong> (web page) → browser renders it.</li>
+</ol>
+<p><strong>Full protocol stack in the request (summary):</strong></p>
+<pre><code> HTTP  → TCP → IP → Ethernet      (web request)
+ DNS   → UDP → IP → Ethernet      (name lookup)
+ DHCP  → UDP → IP → Ethernet      (configuration)
+ ARP   →          → Ethernet      (MAC lookup, no IP)
+</code></pre>
+<hr>
+<h2>⚡ One-Page Cheat Sheet</h2>
+<div class="md-table" role="group" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Link layer</td>
+<td>Hop-to-hop frame delivery; implemented in NIC</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Framing, MAC, reliability, flow control, error detect/correct</td>
+</tr>
+<tr>
+<td>Parity</td>
+<td>1 bit; 2-D parity corrects single-bit error</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>Sum 16-bit words → 1's complement</td>
+</tr>
+<tr>
+<td>CRC</td>
+<td>D·2ʳ ÷ G, remainder R appended; strongest; used in Ethernet</td>
+</tr>
+<tr>
+<td>MAC classes</td>
+<td>Partitioning · Random access · Taking turns</td>
+</tr>
+<tr>
+<td>ALOHA</td>
+<td>Pure ≈ 18%, Slotted ≈ 37%</td>
+</tr>
+<tr>
+<td>CSMA/CD</td>
+<td>Listen, detect collision, binary exponential backoff</td>
+</tr>
+<tr>
+<td>DOCSIS</td>
+<td>FDM downstream; TDMA + random access request upstream; CMTS</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td>48-bit, flat, fixed; broadcast = FF-FF-FF-FF-FF-FF</td>
+</tr>
+<tr>
+<td>ARP</td>
+<td>IP → MAC in same subnet (broadcast request, unicast reply)</td>
+</tr>
+<tr>
+<td>Ethernet frame</td>
+<td>Preamble 8 · Dest 6 · Src 6 · Type 2 · Data 46-1500 · CRC 4</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>Self-learning, forwards by MAC, no collisions</td>
+</tr>
+<tr>
+<td>VLAN</td>
+<td>Logical switches; trunk uses 802.1Q tag; inter-VLAN needs router</td>
+</tr>
+<tr>
+<td>Web request</td>
+<td>DHCP → ARP → DNS → TCP handshake → HTTP GET</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Rule of thumb:</strong> <em>IP changes network-to-network (end-to-end); MAC changes hop-to-hop.</em></p>
+<p><em>— End of Unit 5 —</em></p>
+
+
+<!--claude-mermaid-runtime-begin:4550-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+if(typeof mermaid==='undefined')return;
+var atLoad=mermaid.startOnLoad;
+mermaid.startOnLoad=false;
+mermaid.registerExternalDiagrams([{id:'eventmodeling',detector:function(){return false;},loader:function(){return Promise.reject(new Error('not drawn'));}}]);
+try{mermaid.detectType('eventmodeling\ntf 01 evt A');}catch(e){if(e.name==='UnknownDiagramError'){mermaid.startOnLoad=atLoad;return;}}
+throw new Error('Mermaid guard is not in effect');
+})();
+(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function token(){
+try{return window.crypto.getRandomValues(new Uint32Array(4)).join('-');}
+catch(e){return Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);}
+}
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var name='claude-mermaid-'+seq++;
+var id='claude-mermaid-'+token();
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg.split(id).join(name);
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+</body></html>
