@@ -1,0 +1,119 @@
+
+
+Click This:    https://killercoda.com/course-cka/scenario/playground
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+mkdir -p ~/mautic-lab && cd ~/mautic-lab
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+cat > docker-compose.yaml
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mautic-db
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: change_me_root
+      MYSQL_DATABASE: mautic
+      MYSQL_USER: mautic
+      MYSQL_PASSWORD: change_me_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pchange_me_root"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - mautic
+
+  mautic_web:
+    image: mautic/mautic:5-apache
+    container_name: mautic-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment: &mautic-env
+      DOCKER_MAUTIC_ROLE: mautic_web
+      MAUTIC_DB_HOST: db
+      MAUTIC_DB_PORT: 3306
+      MAUTIC_DB_DATABASE: mautic
+      MAUTIC_DB_USER: mautic
+      MAUTIC_DB_PASSWORD: change_me_db
+      DOCKER_MAUTIC_LOAD_TEST_DATA: "false"
+      # Optional: auto-create the admin user on first run
+      MAUTIC_ADMIN_EMAIL: admin@example.com
+      MAUTIC_ADMIN_PASSWORD: change_me_admin
+    volumes:
+      - mautic_data:/var/www/html
+    networks:
+      - mautic
+
+  mautic_cron:
+    image: mautic/mautic:5-apache
+    container_name: mautic-cron
+    restart: unless-stopped
+    depends_on:
+      - mautic_web
+    environment:
+      <<: *mautic-env
+      DOCKER_MAUTIC_ROLE: mautic_cron
+    volumes:
+      - mautic_data:/var/www/html
+    networks:
+      - mautic
+
+  mautic_worker:
+    image: mautic/mautic:5-apache
+    container_name: mautic-worker
+    restart: unless-stopped
+    depends_on:
+      - mautic_web
+    environment:
+      <<: *mautic-env
+      DOCKER_MAUTIC_ROLE: mautic_worker
+    volumes:
+      - mautic_data:/var/www/html
+    networks:
+      - mautic
+
+volumes:
+  mysql_data:
+  mautic_data:
+
+networks:
+  mautic:
+    driver: bridge
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+
+
+
+
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+docker-compose up -d
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+
+
+
+
