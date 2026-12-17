@@ -1,0 +1,46 @@
+KSHITIZ INTERNATIONAL COLLEGE
+DIGITAL MARKETING PRACTICUM - PPT INSTRUCTIONS
+==============================================
+
+GENERAL
+- Use the given PPT template. Do not change logo, fonts, colours.
+- Replace every [bracketed] text with your own content.
+- Delete the gold "Student Instructions" box on each slide before submitting.
+- Use only your own website and analytics screenshots.
+- Submit PPTX + PDF. File name: RollNo_Name_Product
+
+SLIDE 1 - TOPIC
+- Write your product name and one-line aim.
+- Add name, roll no., batch, instructor, date.
+
+SLIDE 2 - CONTENTS
+- Keep it. Update slide numbers if you add or remove slides.
+
+SLIDE 3 - GITHUB + WEBSITE + QR
+- Put your GitHub repo link and GitHub Pages live link.
+- Make a QR code for each link (QRCode Monkey or any free QR generator).
+- Insert the QR images. Scan with your phone to test.
+
+SLIDE 4 - WEBSITE SCREENSHOTS (3-4)
+- Take screenshots of your LIVE site, not a local file.
+- Show: Home, Product, Price/Offer, Contact/CTA.
+- Caption: page name + its marketing purpose.
+
+SLIDE 5 - GOOGLE ANALYTICS SCREENSHOTS (3-4)
+- Capture: Users & Views, Location (country/city), Realtime, Traffic source/Device.
+- Ask classmates to visit your site so you have data.
+- Hide your email/account IDs.
+- Caption: one key number or finding.
+
+SLIDE 6 - 4P & 7P
+- Apply each P to your product in 1-2 specific lines.
+- 4P: Product, Price, Place, Promotion.
+- 7P adds: People, Process, Physical Evidence.
+
+SLIDE 7 - ANALYSIS & STRATEGIES
+- 3 insights, each backed by a number from your analytics.
+- 3 strategies, each linked to one P.
+- End with a one-sentence takeaway tied to your aim.
+
+SLIDE 8 - THANK YOU
+- Add your contact details and links.
