@@ -1,0 +1,338 @@
+============================
+Page 18
+============================
+
+
+
+
+================================================================================
+                  ICT. Ed. 477: PYTHON PROGRAMMING
+================================================================================
+Course No.     : ICT. Ed. 477
+Level          : Bachelor (BICTE)
+Semester       : Seven
+Nature         : Theoretical + Practical
+Credit Hours   : 3 (2T + 1P)
+Teaching Hours : 64 (32T + 32P)
+--------------------------------------------------------------------------------
+
+
+
+
+
+
+1. COURSE DESCRIPTION
+................................................................................
+The aim of the course is to impart knowledge of the basic concepts of Python 
+programming and help students build skills for solving problems using it. It 
+covers data types, operators, control structures, lists, dictionaries, sets, 
+tuples, string manipulation, functions, exception and file handling, OOP, 
+database programming, and GUI building with a strong focus on lab work.
+
+
+
+
+
+
+2. GENERAL OBJECTIVES
+................................................................................
+* To make the student knowledgeable about Python programming concepts.
+* To enable the student to implement essential programming concepts in practice.
+* To acquaint the student with organizing data in lists, dictionaries, sets, 
+  and tuples.
+* To explore database programming and GUI programming using Python.
+* To provide students with OOP skills to solve real-world problems.
+
+
+
+
+
+
+
+
+
+3. COURSE DETAILS (UNITS & PRACTICAL WORKS)
+................................................................................
+
+
+
+
+UNIT 1: Python Programming Fundamentals [8 Hours]
+................................................................................
+Contents:
+  1.4 Python Introduction
+  1.5 Data Types and Type Conversion
+  1.6 Comments
+  1.7 Variables, Constants, Operators and Performing Calculations
+  1.8 Reading Input from Keyboard
+  1.9 Print function, Displaying Formatted Output with F-strings
+
+Practical Works:
+  * Write program to illustrate variables, constants, data types and type 
+    conversion.
+  * Write program to demonstrate different types of operators available in 
+    Python and perform calculations.
+  * Write program to make use of I/O functions.
+
+
+
+
+
+
+
+
+UNIT 2: Control Statements in Python [8 Hours]
+................................................................................
+Contents:
+  2.7 if statement
+  2.8 match statement
+  2.9 break statement
+  2.10 continue statement
+  2.11 Loop statement (2.11.1 while, 2.11.2 for)
+  2.12 Nested loop
+  2.13 Infinite loop
+
+
+Practical Works:
+  * Write program to apply if, match, break and continue statements for 
+    decision making.
+  * Write program to utilize different loop statements to solve meaningful 
+    problems.
+  * Write program to demonstrate input validation using loop.
+  * Write program to create different patterns using nested loop.
+  * Write program to make use of infinite loop.
+
+
+
+
+
+
+
+
+
+
+UNIT 3: List, Tuple, Dictionaries, Sets and Strings [16 Hours]
+................................................................................
+Contents:
+  3.1 Introduction to Lists
+      - List Slicing, in operator, List Methods: append, index, insert, sort, 
+        remove, reverse, min, max
+  3.2 List Comprehension
+  3.3 Two-Dimensional Lists
+  3.4 Tuples
+  3.5 Dictionaries
+      - Creating dictionary, retrieving, adding and removing elements
+  3.6 Sets
+      - Creating Set, Adding and Removing Elements
+      - Set Operations: union, intersection, difference
+  3.7 Strings
+      - String Operations: Slicing, Testing, Searching, and Manipulating
+
+
+
+Practical Works:
+  * Write program to create list, add elements, remove elements, and display 
+    list items.
+  * Write program to make use of list slicing concept to display elements.
+  * Write program to elaborate different list methods.
+  * Write program to apply list comprehension.
+  * Write program to illustrate two-dimensional list.
+  * Write program to create tuple, add/remove elements, and display items.
+  * Write program to create dictionary, add/remove elements, and display items.
+  * Write program to create set, add/remove elements, and display items.
+  * Write program to perform set operations.
+  * Write program to make use of string manipulation methods and operations.
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNIT 4: Object Oriented Programming with Python [10 Hours]
+................................................................................
+Contents:
+  4.1 Class and Object
+  4.2 __init__ method
+  4.3 self keyword
+  4.4 Inheritance
+  4.5 Polymorphism and Data Hiding
+
+Practical Works:
+  * Write program to elaborate object oriented concept with simple examples.
+  * Write program to make use of __init__ method to initialize objects.
+  * Write program to apply different types of inheritance.
+  * Write program to elaborate polymorphism and data hiding concept.
+
+
+
+
+
+
+
+
+
+
+
+
+UNIT 5: Function, Exception and File Handling [10 Hours]
+................................................................................
+Contents:
+  5.1 Introduction to Functions
+  5.2 Defining and Calling Function
+  5.3 Passing Arguments to Functions
+  5.4 Value-Returning Functions
+  5.5 Introduction to File Input and Output
+  5.6 Using Loops to Process Files
+  5.7 Exception Handling
+
+Practical Works:
+  * Write program to divide work in functions.
+  * Write different variety of functions: with arguments, value returning, 
+    and without arguments.
+  * Write program to store output in file.
+  * Write program to read input from file.
+  * Write program to handle different types of exception.
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNIT 6: Database and GUI Programming [12 Hours]
+................................................................................
+Contents:
+  6.1 Opening and Closing Database Connection with SQLite
+  6.2 Creating and Deleting Tables
+  6.3 Adding Data to a Table
+  6.4 CRUD Operations
+  6.5 Using the tkinter Module
+  6.6 Working with Widgets
+      - Label, Button, Info Dialog Boxes, Entry, Labels as Output Fields, 
+        Radio and Check Buttons
+  6.7 Organizing Widgets with Frames
+  6.8 Drawing Shapes with Canvas Widget
+
+Practical Works:
+  * Write program to establish connection with database and create or delete 
+    database and table.
+  * Write program to store data in database and manipulate the data.
+  * Write program to perform CRUD operation in database.
+  * Write program to create simple GUI with widgets: label, text entry, radio 
+    buttons, check buttons.
+  * Write program to organize the different widgets with frame to create 
+    attractive designs.
+  * Write program to draw different geometrical shapes using canvas widget.
+
+
+
+
+
+
+
+
+
+
+
+
+4. INSTRUCTIONAL TECHNIQUES
+................................................................................
+* General Techniques: Reading materials, Lecture, Discussion, Multimedia 
+  projector, and Brainstorming across all units.
+
+
+* Specific Techniques: Teacher demonstrations with practical works, code 
+  writing activities, individual/pair lab work, student presentations with 
+  peer/teacher feedback, and individual lab/project report assignments.
+
+
+
+
+
+
+
+
+
+
+
+
+
+5. EVALUATION SYSTEM (TOTAL: 100 POINTS)
+................................................................................
+Note: Students must pass separately in internal assessment, external 
+      practical exam, and semester examination.
+
+  [A] Internal Assessment - Theory (25 Points)
+      * Attendance and learning activities ................. 5 points
+      * First assignment (Written assignment) .............. 5 points
+      * Second assignment (Project work + presentation) ... 10 points
+      * Third assignment / written examination ............. 5 points
+
+  [B] Internal Assessment - Practical (15 Points)
+      * Attendance and learning activities ................. 5 points
+      * Practical work / project work / lab work .......... 10 points
+
+  [C] Semester Final Examination - Theory (40 Points)
+      * Objective questions (10 MCQs x 1 point) ........... 10 points
+      * Short answer questions (6 x 5 marks, with 2 OR) ... 30 points
+
+  [D] External Practical Exam / Viva (20 Points)
+      * Internal assessment (Record Book: 4, Project 
+        Presentation: 2, Internal Practical Test: 2) ....... 8 points
+      * Semester final examination ........................ 12 points
+
+
+
+
+
+
+
+
+
+
+
+6. RECOMMENDED BOOKS & REFERENCES
+................................................................................
+
+
+Prescribed Textbook:
+  * Tony Gaddis, T. (2021). Starting out with Python (5th Ed.). Pearson.
+
+
+
+
+Recommended Books:
+  * Hetland, M.L. & Nelli, F. (2024). Beginning Python from Novice to 
+    Professional (4th Ed.). Apress.
+  * Murugesh, T.S., Vasudevan, S.K. & Pulari, S.R. (2024). Python: A Practical 
+    Learning Approach (1st Ed.). CRC Press.
+  * Zuckarelli, J.L. (2024). Learn coding with Python and JavaScript: A 
+    practical introduction for beginners (1st Ed.). Springer.
+  * Barry, P. (2023). Head First Python: A Learner's Guide to the Fundamentals 
+    of Python Programming (3rd Ed.). O'Reilly Media.
+  * Liu, M. (2021). Make Python Talk: Build Apps with Voice Control and Speech 
+    Recognition (1st Ed.). No Starch Press.
+================================================================================
+
+
+
+
+
+
+
+
+
+..
