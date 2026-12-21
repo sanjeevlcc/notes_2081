@@ -10,7 +10,7 @@ Video Link :                   https://drive.google.com/drive/folders/1xUVIYs_ze
 step 1: Login with credentials in ... https://killercoda.com/
 step 2: Choose any scnerio. Ubuntu or CKA or Playground(login)
 
-    https://killercoda.com/killer-shell-cka/scenario/playground
+   https://killercoda.com/course-cka/scenario/playground
 
 step 3: docker run --name mydb1 -e MYSQL_ROOT_PASSWORD=1234 -d mysql
 step 4: docker exec -ti mydb1 bash
