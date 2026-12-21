@@ -4,9 +4,15 @@
                    With Steps, Code and Real Sample Output                    
 ==============================================================================
 
+
+
 Level    : Bachelor (BICTE), Semester Seven
 Covers   : Unit 1 - Python Programming Fundamentals
            Unit 2 - Control Statements in Python
+
+
+
+
 
 ------------------------------------------------------------------------------
 HOW TO USE THIS FILE
@@ -22,6 +28,11 @@ HOW TO USE THIS FILE
 
 NOTE: The 'match' statement needs Python 3.10 or newer (Google Colab supports
    it). All sample outputs below were produced by actually running the code.
+
+
+
+
+
 
 ------------------------------------------------------------------------------
 LIST OF CASES
@@ -44,6 +55,21 @@ LIST OF CASES
           [for + match + validation + if/elif (final)]
 
   Marks suggestion: each case = 10 marks (Questions 2, Code 4, Output 2, Extra 2)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ==============================================================================
@@ -127,6 +153,14 @@ CODE:
 INPUTS USED IN THE SAMPLE RUN (in order):
   'Anita Sharma', '15', '78', '85', '92'
 
+
+
+
+
+
+
+
+
 OUTPUT:
   ----------------------------------------------------------------------------
     Enter student name   : Anita Sharma
@@ -157,6 +191,38 @@ EXTRA PRACTICE:
   Extra 1: Run the program again with marks 90, 85, 35 and check the result.
   Extra 2: Add a grade letter (A, B, C, D) using match and guards.
   Extra 3: Add a 4th subject and update total and percentage.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ==============================================================================
@@ -229,6 +295,11 @@ CODE:
 INPUTS USED IN THE SAMPLE RUN (in order):
   '135'
 
+
+
+
+
+
 OUTPUT:
   ----------------------------------------------------------------------------
     Enter units consumed: 135
@@ -250,6 +321,38 @@ EXTRA PRACTICE:
   Extra 1: Test with 15, 50 and 51 units, then check the boundaries.
   Extra 2: Add a 5% discount if the total bill is below Rs. 500.
   Extra 3: Put the program inside a while loop to bill many customers.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ==============================================================================
@@ -339,6 +442,12 @@ CODE:
 INPUTS USED IN THE SAMPLE RUN (in order):
   '1111', '1234', '1', '2', '1500', '3', '7000', '3', '2000', '9', '1', '0'
 
+
+
+
+
+
+
 OUTPUT:
   ----------------------------------------------------------------------------
     Enter PIN (attempt 1/3): 1111
@@ -412,6 +521,38 @@ EXTRA PRACTICE:
   Extra 3: Add a 'Change PIN' option (4 digits only, validated with a loop).
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ==============================================================================
 CASE 4: NUMBER GUESSING GAME
 ==============================================================================
@@ -472,6 +613,13 @@ CODE:
 INPUTS USED IN THE SAMPLE RUN (in order):
   '10', '18', '15', '14'
 
+
+
+
+
+
+
+
 OUTPUT:
   ----------------------------------------------------------------------------
     I have picked a number between 1 and 20.
@@ -495,6 +643,38 @@ EXTRA PRACTICE:
   Extra 2: Give a score: 100 minus 20 for every extra attempt.
   Extra 3: Reject guesses outside 1-20 using 'continue' without using an
       attempt.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ==============================================================================
@@ -580,6 +760,11 @@ INPUTS USED IN THE SAMPLE RUN (in order):
   'Rice', '2', '150', 'Oil', '1', '320', 'Soap', 'abc', 'Sugar', '5', '95',
   'done'
 
+
+
+
+
+
 OUTPUT:
   ----------------------------------------------------------------------------
     --- SHOP BILLING (type 'done' to finish) ---
@@ -622,6 +807,38 @@ EXTRA PRACTICE:
   Extra 2: Print the most expensive line total at the end (use a max
       variable).
   Extra 3: Give a 15% discount for subtotal above Rs. 5000 using elif.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ==============================================================================
@@ -696,6 +913,14 @@ CODE:
 
 INPUTS USED IN THE SAMPLE RUN (in order):
   '1', '4', '2', '4', '3', '4', '4', '3', '7', '0'
+
+
+
+
+
+
+
+
 
 OUTPUT:
   ----------------------------------------------------------------------------
@@ -782,6 +1007,38 @@ EXTRA PRACTICE:
   Extra 3: Let the user choose the character (*, #, @) used to draw.
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ==============================================================================
 CASE 7: NUMBER ANALYZER
 ==============================================================================
@@ -860,6 +1117,14 @@ CODE:
 INPUTS USED IN THE SAMPLE RUN (in order):
   '153', 'y', '-5', 'y', '131', 'n'
 
+
+
+
+
+
+
+
+
 OUTPUT:
   ----------------------------------------------------------------------------
 
@@ -899,6 +1164,38 @@ EXTRA PRACTICE:
   Extra 1: Also print all factors of the number using a for loop.
   Extra 2: Print whether the number is a perfect number.
   Extra 3: Show the first N Fibonacci numbers if the user types N.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ==============================================================================
@@ -980,6 +1277,14 @@ CODE:
 INPUTS USED IN THE SAMPLE RUN (in order):
   'b', 'x', 'a', 'a'
 
+
+
+
+
+
+
+
+
 OUTPUT:
   ----------------------------------------------------------------------------
     === PYTHON MINI QUIZ ===
@@ -1013,6 +1318,26 @@ EXTRA PRACTICE:
   Extra 2: Give 10 marks for each question and show the total out of 50.
   Extra 3: Allow a second chance for a wrong answer with half marks.
 
+
+
+
+
+
+
+
 ==============================================================================
                END OF FILE - Keep practising and happy coding!                
 ==============================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+.
