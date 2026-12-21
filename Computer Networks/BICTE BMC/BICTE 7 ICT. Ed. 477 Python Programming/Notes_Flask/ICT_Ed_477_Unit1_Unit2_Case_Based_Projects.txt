@@ -1,0 +1,1018 @@
+==============================================================================
+                       ICT. Ed. 477: PYTHON PROGRAMMING                       
+           CASE-BASED / PROJECT-BASED QUESTIONS (UNIT 1 AND UNIT 2)           
+                   With Steps, Code and Real Sample Output                    
+==============================================================================
+
+Level    : Bachelor (BICTE), Semester Seven
+Covers   : Unit 1 - Python Programming Fundamentals
+           Unit 2 - Control Statements in Python
+
+------------------------------------------------------------------------------
+HOW TO USE THIS FILE
+------------------------------------------------------------------------------
+1. Read the SCENARIO and the QUESTIONS of each case first.
+2. Try to write your own solution using the STEPS as a guide.
+3. Compare with the given CODE. Copy it into a Google Colab cell (or any
+   Python 3.10+ editor) and run it.
+4. Check your result with the SAMPLE OUTPUT. In the output, the text after a
+   prompt (for example 'Enter student name : Anita Sharma') is what the user
+   typed.
+5. Finish the EXTRA PRACTICE tasks to improve your skills.
+
+NOTE: The 'match' statement needs Python 3.10 or newer (Google Colab supports
+   it). All sample outputs below were produced by actually running the code.
+
+------------------------------------------------------------------------------
+LIST OF CASES
+------------------------------------------------------------------------------
+  Case 1: STUDENT REPORT CARD SYSTEM
+          [Unit 1 + if/elif/else]
+  Case 2: ELECTRICITY BILL CALCULATOR
+          [Unit 1 + if/elif/else (nested)]
+  Case 3: ATM SIMULATION (PIN CHECK + MENU)
+          [for-else, while True, match, break, continue]
+  Case 4: NUMBER GUESSING GAME
+          [while True (infinite loop), break]
+  Case 5: SHOP BILLING SYSTEM
+          [while True, break, continue, validation]
+  Case 6: PATTERN GENERATOR MENU
+          [nested loops, match, while True]
+  Case 7: NUMBER ANALYZER
+          [while loops, for-else, //, %, validation]
+  Case 8: MINI QUIZ GAME (FINAL MINI PROJECT)
+          [for + match + validation + if/elif (final)]
+
+  Marks suggestion: each case = 10 marks (Questions 2, Code 4, Output 2, Extra 2)
+
+
+==============================================================================
+CASE 1: STUDENT REPORT CARD SYSTEM
+==============================================================================
+
+SCENARIO:
+  Himalaya College wants a small program that reads a student's name, roll
+  number and marks in three subjects, then prints a neat report card with
+  total, percentage, division and PASS/FAIL result. A student fails if marks
+  in ANY subject are below the pass mark (40).
+
+CONCEPTS USED:
+  * Unit 1: variables, constants, data types, type conversion, input(),
+    f-strings
+  * Unit 2: if / elif / else, logical operators (and, or)
+
+QUESTIONS TO THINK ABOUT:
+  Q1. Which variables should be int, float and str? Why?
+  Q2. Why do we convert input() values using int() / float()?
+  Q3. How does the program decide the division of a student?
+  Q4. What happens if a student gets 90, 85 and 35? Trace the result.
+
+STEPS (ALGORITHM):
+  Step 1: Define constants SCHOOL and PASS_MARK (UPPERCASE by convention).
+  Step 2: Read name (str) and roll number (int) using input() and int().
+  Step 3: Read the three marks and convert each to float.
+  Step 4: Calculate total = m1 + m2 + m3 and percentage = total / 300 * 100.
+  Step 5: Use if-elif-else to find the division from the percentage.
+  Step 6: Use 'and' to check that ALL subjects are >= PASS_MARK for PASS.
+  Step 7: Print the report card using aligned f-strings.
+
+CODE:
+  ----------------------------------------------------------------------------
+    SCHOOL = "Himalaya College"
+    PASS_MARK = 40
+
+    name = input("Enter student name   : ")
+    roll = int(input("Enter roll number    : "))
+    m1 = float(input("Marks in Python     : "))
+    m2 = float(input("Marks in Mathematics : "))
+    m3 = float(input("Marks in English    : "))
+
+    total = m1 + m2 + m3
+    percentage = total / 300 * 100
+
+    if percentage >= 80:
+        division = "Distinction"
+    elif percentage >= 60:
+        division = "First Division"
+    elif percentage >= 45:
+        division = "Second Division"
+    else:
+        division = "Third Division"
+
+    if m1 >= PASS_MARK and m2 >= PASS_MARK and m3 >= PASS_MARK:
+        result = "PASS"
+    else:
+        result = "FAIL"
+        division = "-"
+
+    print()
+    print("=" * 40)
+    print(f"{SCHOOL:^40}")
+    print(f"{'REPORT CARD':^40}")
+    print("=" * 40)
+    print(f"Name       : {name}")
+    print(f"Roll No.   : {roll}")
+    print("-" * 40)
+    print(f"{'Python':<15}{m1:>10.1f}")
+    print(f"{'Mathematics':<15}{m2:>10.1f}")
+    print(f"{'English':<15}{m3:>10.1f}")
+    print("-" * 40)
+    print(f"{'Total':<15}{total:>10.1f} / 300")
+    print(f"{'Percentage':<15}{percentage:>9.2f}%")
+    print(f"{'Division':<15}{division:>10}")
+    print(f"{'Result':<15}{result:>10}")
+    print("=" * 40)
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  'Anita Sharma', '15', '78', '85', '92'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+    Enter student name   : Anita Sharma
+    Enter roll number    : 15
+    Marks in Python     : 78
+    Marks in Mathematics : 85
+    Marks in English    : 92
+
+    ========================================
+                Himalaya College            
+                  REPORT CARD               
+    ========================================
+    Name       : Anita Sharma
+    Roll No.   : 15
+    ----------------------------------------
+    Python               78.0
+    Mathematics          85.0
+    English              92.0
+    ----------------------------------------
+    Total               255.0 / 300
+    Percentage         85.00%
+    Division       Distinction
+    Result               PASS
+    ========================================
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Run the program again with marks 90, 85, 35 and check the result.
+  Extra 2: Add a grade letter (A, B, C, D) using match and guards.
+  Extra 3: Add a 4th subject and update total and percentage.
+
+
+==============================================================================
+CASE 2: ELECTRICITY BILL CALCULATOR
+==============================================================================
+
+SCENARIO:
+  The Electricity Authority charges customers by slabs: the first 20 units
+  cost Rs. 5 per unit, the next 30 units cost Rs. 8 per unit, and every unit
+  above 50 costs Rs. 10 per unit. A fixed service charge of Rs. 100 and 13%
+  VAT on the subtotal are added. Write a program that prints the bill.
+
+CONCEPTS USED:
+  * Unit 1: constants, float arithmetic, operators (+, *, -), formatted output
+  * Unit 2: if / elif / else, nested conditions, input validation
+
+QUESTIONS TO THINK ABOUT:
+  Q1. How many units are charged at each rate for 135 units?
+  Q2. Why is the service charge stored in a constant?
+  Q3. Calculate the bill by hand for 135 units and compare with the program.
+  Q4. What should the program do if the user enters 0 or negative units?
+
+STEPS (ALGORITHM):
+  Step 1: Define constants for rates, service charge and VAT percent.
+  Step 2: Read the units used and convert to int.
+  Step 3: If units <= 0, print an error message (validation).
+  Step 4: Otherwise use if-elif-else to calculate the energy charge by slab.
+  Step 5: Add the service charge to get the subtotal.
+  Step 6: Calculate VAT = subtotal * VAT_PERCENT / 100.
+  Step 7: Print the bill with f-strings (2 decimal places).
+
+CODE:
+  ----------------------------------------------------------------------------
+    RATE_1 = 5        # first 20 units
+    RATE_2 = 8        # next 30 units
+    RATE_3 = 10       # above 50 units
+    SERVICE_CHARGE = 100
+    VAT_PERCENT = 13
+
+    units = int(input("Enter units consumed: "))
+
+    if units <= 0:
+        print("Invalid units! Units must be greater than 0.")
+    else:
+        if units <= 20:
+            energy = units * RATE_1
+        elif units <= 50:
+            energy = 20 * RATE_1 + (units - 20) * RATE_2
+        else:
+            energy = 20 * RATE_1 + 30 * RATE_2 + (units - 50) * RATE_3
+
+        subtotal = energy + SERVICE_CHARGE
+        vat = subtotal * VAT_PERCENT / 100
+        total = subtotal + vat
+
+        print()
+        print("=" * 36)
+        print(f"{'ELECTRICITY BILL':^36}")
+        print("=" * 36)
+        print(f"{'Units consumed':<20}{units:>14}")
+        print(f"{'Energy charge':<20}{energy:>14.2f}")
+        print(f"{'Service charge':<20}{SERVICE_CHARGE:>14.2f}")
+        print(f"{'Subtotal':<20}{subtotal:>14.2f}")
+        print(f"{'VAT (13%)':<20}{vat:>14.2f}")
+        print("-" * 36)
+        print(f"{'TOTAL PAYABLE':<20}{total:>14.2f}")
+        print("=" * 36)
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  '135'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+    Enter units consumed: 135
+
+    ====================================
+              ELECTRICITY BILL          
+    ====================================
+    Units consumed                 135
+    Energy charge              1190.00
+    Service charge              100.00
+    Subtotal                   1290.00
+    VAT (13%)                   167.70
+    ------------------------------------
+    TOTAL PAYABLE              1457.70
+    ====================================
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Test with 15, 50 and 51 units, then check the boundaries.
+  Extra 2: Add a 5% discount if the total bill is below Rs. 500.
+  Extra 3: Put the program inside a while loop to bill many customers.
+
+
+==============================================================================
+CASE 3: ATM SIMULATION (PIN CHECK + MENU)
+==============================================================================
+
+SCENARIO:
+  A bank wants a simple ATM simulator. The user has 3 attempts to enter the
+  correct PIN. After a successful login, a menu lets the user check balance,
+  deposit and withdraw money, repeating until they choose Exit. The program
+  must reject invalid menu choices, invalid amounts and overdrafts.
+
+CONCEPTS USED:
+  * Unit 1: variables, constants, input(), type conversion, f-strings
+  * Unit 2: for-else, while True, match, if, break, continue, input validation
+
+QUESTIONS TO THINK ABOUT:
+  Q1. Why is the loop-else useful for the PIN check?
+  Q2. Which statement exits the menu loop, and which one skips to the next
+      menu?
+  Q3. What stops a withdrawal of more than the balance?
+  Q4. Why is while True suitable for a menu?
+
+STEPS (ALGORITHM):
+  Step 1: Set the balance and the correct PIN (constant).
+  Step 2: Use a for loop (3 attempts). If the PIN matches, break.
+  Step 3: Use the loop 'else' to print 'card blocked' and stop the program.
+  Step 4: Start 'while True' to show the menu again and again.
+  Step 5: Use 'continue' for an invalid choice; use 'break' for Exit.
+  Step 6: Use match to run Balance / Deposit / Withdraw.
+  Step 7: Validate amounts (must be > 0 and <= balance for withdraw).
+
+CODE:
+  ----------------------------------------------------------------------------
+    CORRECT_PIN = "1234"
+    balance = 5000
+    logged_in = False
+
+    for attempt in range(1, 4):
+        pin = input(f"Enter PIN (attempt {attempt}/3): ")
+        if pin == CORRECT_PIN:
+            print("PIN accepted. Welcome!")
+            logged_in = True
+            break
+        print("Wrong PIN.")
+    else:
+        print("Too many wrong attempts. Card blocked.")
+
+    if logged_in:
+        while True:
+            print("\n--- ATM MENU ---")
+            print("1. Check balance")
+            print("2. Deposit")
+            print("3. Withdraw")
+            print("0. Exit")
+            choice = input("Enter choice: ")
+
+            if choice not in ("0", "1", "2", "3"):
+                print("Invalid choice. Please try again.")
+                continue
+
+            if choice == "0":
+                print("Thank you for using the ATM. Goodbye!")
+                break
+
+            match choice:
+                case "1":
+                    print(f"Current balance: Rs. {balance:,.2f}")
+                case "2":
+                    amount = float(input("Enter deposit amount: "))
+                    if amount <= 0:
+                        print("Amount must be greater than 0.")
+                    else:
+                        balance += amount
+                        print(f"Deposited Rs. {amount:,.2f}. New balance: Rs. {balance:,.2f}")
+                case "3":
+                    amount = float(input("Enter withdraw amount: "))
+                    if amount <= 0:
+                        print("Amount must be greater than 0.")
+                    elif amount > balance:
+                        print("Insufficient balance!")
+                    else:
+                        balance -= amount
+                        print(f"Withdrawn Rs. {amount:,.2f}. New balance: Rs. {balance:,.2f}")
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  '1111', '1234', '1', '2', '1500', '3', '7000', '3', '2000', '9', '1', '0'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+    Enter PIN (attempt 1/3): 1111
+    Wrong PIN.
+    Enter PIN (attempt 2/3): 1234
+    PIN accepted. Welcome!
+
+    --- ATM MENU ---
+    1. Check balance
+    2. Deposit
+    3. Withdraw
+    0. Exit
+    Enter choice: 1
+    Current balance: Rs. 5,000.00
+
+    --- ATM MENU ---
+    1. Check balance
+    2. Deposit
+    3. Withdraw
+    0. Exit
+    Enter choice: 2
+    Enter deposit amount: 1500
+    Deposited Rs. 1,500.00. New balance: Rs. 6,500.00
+
+    --- ATM MENU ---
+    1. Check balance
+    2. Deposit
+    3. Withdraw
+    0. Exit
+    Enter choice: 3
+    Enter withdraw amount: 7000
+    Insufficient balance!
+
+    --- ATM MENU ---
+    1. Check balance
+    2. Deposit
+    3. Withdraw
+    0. Exit
+    Enter choice: 3
+    Enter withdraw amount: 2000
+    Withdrawn Rs. 2,000.00. New balance: Rs. 4,500.00
+
+    --- ATM MENU ---
+    1. Check balance
+    2. Deposit
+    3. Withdraw
+    0. Exit
+    Enter choice: 9
+    Invalid choice. Please try again.
+
+    --- ATM MENU ---
+    1. Check balance
+    2. Deposit
+    3. Withdraw
+    0. Exit
+    Enter choice: 1
+    Current balance: Rs. 4,500.00
+
+    --- ATM MENU ---
+    1. Check balance
+    2. Deposit
+    3. Withdraw
+    0. Exit
+    Enter choice: 0
+    Thank you for using the ATM. Goodbye!
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Run again entering a wrong PIN three times to see 'Card blocked'.
+  Extra 2: Limit withdrawal to Rs. 10,000 per transaction.
+  Extra 3: Add a 'Change PIN' option (4 digits only, validated with a loop).
+
+
+==============================================================================
+CASE 4: NUMBER GUESSING GAME
+==============================================================================
+
+SCENARIO:
+  Create a game where the computer picks a secret number between 1 and 20 and
+  the player has at most 5 attempts to guess it. After every guess the program
+  says 'too low' or 'too high'. The game ends on a correct guess or when all
+  attempts are used.
+
+CONCEPTS USED:
+  * Unit 1: variables, constants, type conversion, f-strings
+  * Unit 2: while True (infinite loop), if-elif-else, break, counters
+
+QUESTIONS TO THINK ABOUT:
+  Q1. Why is while True used here and how does the loop end?
+  Q2. What is the purpose of the attempts counter?
+  Q3. How can the program give 'too high' / 'too low' hints?
+  Q4. How would you make the secret number random?
+
+STEPS (ALGORITHM):
+  Step 1: Set SECRET (fixed here for a repeatable demo) and MAX_ATTEMPTS = 5.
+  Step 2: Set attempts = 0 and start 'while True'.
+  Step 3: Read the guess and convert it with int().
+  Step 4: Increase the attempts counter.
+  Step 5: If guess == SECRET, print the win message and break.
+  Step 6: Otherwise print 'too low' or 'too high'.
+  Step 7: If attempts reach MAX_ATTEMPTS, print the loss message and break.
+
+CODE:
+  ----------------------------------------------------------------------------
+    # For a real game use:  import random ; SECRET = random.randint(1, 20)
+    SECRET = 14
+    MAX_ATTEMPTS = 5
+    attempts = 0
+
+    print("I have picked a number between 1 and 20.")
+    print(f"You have {MAX_ATTEMPTS} attempts. Good luck!\n")
+
+    while True:
+        guess = int(input("Your guess: "))
+        attempts += 1
+
+        if guess == SECRET:
+            print(f"Correct! You guessed it in {attempts} attempt(s).")
+            break
+        elif guess < SECRET:
+            print("Too low!")
+        else:
+            print("Too high!")
+
+        if attempts == MAX_ATTEMPTS:
+            print(f"Game over! The secret number was {SECRET}.")
+            break
+        print(f"Attempts left: {MAX_ATTEMPTS - attempts}")
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  '10', '18', '15', '14'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+    I have picked a number between 1 and 20.
+    You have 5 attempts. Good luck!
+
+    Your guess: 10
+    Too low!
+    Attempts left: 4
+    Your guess: 18
+    Too high!
+    Attempts left: 3
+    Your guess: 15
+    Too high!
+    Attempts left: 2
+    Your guess: 14
+    Correct! You guessed it in 4 attempt(s).
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Use random.randint(1, 20) for a different number each time.
+  Extra 2: Give a score: 100 minus 20 for every extra attempt.
+  Extra 3: Reject guesses outside 1-20 using 'continue' without using an
+      attempt.
+
+
+==============================================================================
+CASE 5: SHOP BILLING SYSTEM
+==============================================================================
+
+SCENARIO:
+  A grocery shop needs a billing program. The cashier keeps entering the item
+  name, quantity and unit price until they type 'done'. Invalid quantities
+  must be skipped. If the subtotal is Rs. 1000 or more, a 10% discount is
+  given. Finally 13% VAT is added and the final bill is shown.
+
+CONCEPTS USED:
+  * Unit 1: variables, input(), type conversion, operators, f-strings
+  * Unit 2: while True, break, continue, if, input validation
+
+QUESTIONS TO THINK ABOUT:
+  Q1. How does the loop know the cashier has finished?
+  Q2. Which statement skips an invalid quantity?
+  Q3. Which variables act as accumulators (running totals)?
+  Q4. Trace the final bill for the sample entries by hand.
+
+STEPS (ALGORITHM):
+  Step 1: Initialise subtotal = 0 and item_count = 0.
+  Step 2: Start 'while True' and read the item name; 'done' means break.
+  Step 3: Read the quantity as text and check isdigit(); else continue.
+  Step 4: Read the price (float), calculate the line total and add to
+      subtotal.
+  Step 5: Print each line using f-string alignment.
+  Step 6: After the loop apply the discount using if.
+  Step 7: Calculate VAT and print the final bill.
+
+CODE:
+  ----------------------------------------------------------------------------
+    VAT_PERCENT = 13
+    DISCOUNT_LIMIT = 1000
+    DISCOUNT_PERCENT = 10
+
+    subtotal = 0
+    item_count = 0
+
+    print("--- SHOP BILLING (type 'done' to finish) ---")
+    while True:
+        item = input("\nItem name : ")
+        if item.lower() == "done":
+            break
+
+        qty_text = input("Quantity  : ")
+        if not qty_text.isdigit() or int(qty_text) == 0:
+            print("Invalid quantity. Item skipped.")
+            continue
+        qty = int(qty_text)
+
+        price = float(input("Unit price: "))
+        line_total = qty * price
+        subtotal += line_total
+        item_count += 1
+        print(f"Added: {item:<10} {qty:>3} x {price:>8.2f} = {line_total:>9.2f}")
+
+    if item_count == 0:
+        print("\nNo items were entered.")
+    else:
+        discount = 0
+        if subtotal >= DISCOUNT_LIMIT:
+            discount = subtotal * DISCOUNT_PERCENT / 100
+        taxable = subtotal - discount
+        vat = taxable * VAT_PERCENT / 100
+        total = taxable + vat
+
+        print("\n" + "=" * 34)
+        print(f"{'FINAL BILL':^34}")
+        print("=" * 34)
+        print(f"{'Items':<18}{item_count:>16}")
+        print(f"{'Subtotal':<18}{subtotal:>16.2f}")
+        print(f"{'Discount (10%)':<18}{discount:>16.2f}")
+        print(f"{'VAT (13%)':<18}{vat:>16.2f}")
+        print("-" * 34)
+        print(f"{'TOTAL':<18}{total:>16.2f}")
+        print("=" * 34)
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  'Rice', '2', '150', 'Oil', '1', '320', 'Soap', 'abc', 'Sugar', '5', '95',
+  'done'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+    --- SHOP BILLING (type 'done' to finish) ---
+
+    Item name : Rice
+    Quantity  : 2
+    Unit price: 150
+    Added: Rice         2 x   150.00 =    300.00
+
+    Item name : Oil
+    Quantity  : 1
+    Unit price: 320
+    Added: Oil          1 x   320.00 =    320.00
+
+    Item name : Soap
+    Quantity  : abc
+    Invalid quantity. Item skipped.
+
+    Item name : Sugar
+    Quantity  : 5
+    Unit price: 95
+    Added: Sugar        5 x    95.00 =    475.00
+
+    Item name : done
+
+    ==================================
+                FINAL BILL            
+    ==================================
+    Items                            3
+    Subtotal                   1095.00
+    Discount (10%)              109.50
+    VAT (13%)                   128.12
+    ----------------------------------
+    TOTAL                      1113.62
+    ==================================
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Also stop and warn if the price is negative.
+  Extra 2: Print the most expensive line total at the end (use a max
+      variable).
+  Extra 3: Give a 15% discount for subtotal above Rs. 5000 using elif.
+
+
+==============================================================================
+CASE 6: PATTERN GENERATOR MENU
+==============================================================================
+
+SCENARIO:
+  A teacher wants a menu-driven program that draws patterns for students. The
+  user chooses a pattern (triangle, pyramid, number triangle or diamond),
+  enters the number of rows and sees the pattern. The menu repeats until Exit.
+
+CONCEPTS USED:
+  * Unit 1: input(), type conversion, string repetition, print(end=...)
+  * Unit 2: nested for loops, match, while True, break, continue
+
+QUESTIONS TO THINK ABOUT:
+  Q1. Which loop controls the rows and which controls the columns?
+  Q2. How does print(..., end=' ') help draw patterns?
+  Q3. How is the pyramid centred (what controls the leading spaces)?
+  Q4. Why is the diamond made of two loops?
+
+STEPS (ALGORITHM):
+  Step 1: Start 'while True' to show the menu.
+  Step 2: Read the choice; 0 means break; an invalid choice means continue.
+  Step 3: Read the number of rows with int().
+  Step 4: Use match to select the pattern.
+  Step 5: Triangle: outer loop for rows, inner loop for stars.
+  Step 6: Pyramid: print (rows - i) spaces before each row of stars.
+  Step 7: Diamond: upper half increasing, lower half decreasing.
+
+CODE:
+  ----------------------------------------------------------------------------
+    while True:
+        print("\n--- PATTERN MENU ---")
+        print("1. Right triangle")
+        print("2. Pyramid")
+        print("3. Number triangle")
+        print("4. Diamond")
+        print("0. Exit")
+        choice = input("Choose a pattern: ")
+
+        if choice == "0":
+            print("Bye!")
+            break
+        if choice not in ("1", "2", "3", "4"):
+            print("Invalid choice!")
+            continue
+
+        rows = int(input("Number of rows: "))
+        print()
+
+        match choice:
+            case "1":
+                for i in range(1, rows + 1):
+                    for j in range(i):
+                        print("*", end=" ")
+                    print()
+            case "2":
+                for i in range(1, rows + 1):
+                    print(" " * (rows - i) + "* " * i)
+            case "3":
+                for i in range(1, rows + 1):
+                    for j in range(1, i + 1):
+                        print(j, end=" ")
+                    print()
+            case "4":
+                for i in range(1, rows + 1):
+                    print(" " * (rows - i) + "* " * i)
+                for i in range(rows - 1, 0, -1):
+                    print(" " * (rows - i) + "* " * i)
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  '1', '4', '2', '4', '3', '4', '4', '3', '7', '0'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+
+    --- PATTERN MENU ---
+    1. Right triangle
+    2. Pyramid
+    3. Number triangle
+    4. Diamond
+    0. Exit
+    Choose a pattern: 1
+    Number of rows: 4
+
+    * 
+    * * 
+    * * * 
+    * * * * 
+
+    --- PATTERN MENU ---
+    1. Right triangle
+    2. Pyramid
+    3. Number triangle
+    4. Diamond
+    0. Exit
+    Choose a pattern: 2
+    Number of rows: 4
+
+       * 
+      * * 
+     * * * 
+    * * * * 
+
+    --- PATTERN MENU ---
+    1. Right triangle
+    2. Pyramid
+    3. Number triangle
+    4. Diamond
+    0. Exit
+    Choose a pattern: 3
+    Number of rows: 4
+
+    1 
+    1 2 
+    1 2 3 
+    1 2 3 4 
+
+    --- PATTERN MENU ---
+    1. Right triangle
+    2. Pyramid
+    3. Number triangle
+    4. Diamond
+    0. Exit
+    Choose a pattern: 4
+    Number of rows: 3
+
+      * 
+     * * 
+    * * * 
+     * * 
+      * 
+
+    --- PATTERN MENU ---
+    1. Right triangle
+    2. Pyramid
+    3. Number triangle
+    4. Diamond
+    0. Exit
+    Choose a pattern: 7
+    Invalid choice!
+
+    --- PATTERN MENU ---
+    1. Right triangle
+    2. Pyramid
+    3. Number triangle
+    4. Diamond
+    0. Exit
+    Choose a pattern: 0
+    Bye!
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Add an 'Inverted triangle' option.
+  Extra 2: Add a 'Hollow square' option.
+  Extra 3: Let the user choose the character (*, #, @) used to draw.
+
+
+==============================================================================
+CASE 7: NUMBER ANALYZER
+==============================================================================
+
+SCENARIO:
+  A maths teacher wants a tool that analyses any positive integer: it should
+  give the number of digits, sum of digits, reverse, whether it is a
+  palindrome, an Armstrong number, even or odd, and prime or not. The user can
+  analyse many numbers until they answer 'n'.
+
+CONCEPTS USED:
+  * Unit 1: operators (//, %, **), type conversion, f-strings
+  * Unit 2: while loops, for-else, break, if-elif, input validation
+
+QUESTIONS TO THINK ABOUT:
+  Q1. How can // and % be used to extract digits of a number?
+  Q2. How does the for-else decide if a number is prime?
+  Q3. Why is 153 an Armstrong number?
+  Q4. Which loop repeats the whole analysis?
+
+STEPS (ALGORITHM):
+  Step 1: Start an outer 'while True' loop to repeat the analysis.
+  Step 2: Read n; reject it with continue if it is not a positive number.
+  Step 3: Use a while loop and % 10, // 10 to extract digits.
+  Step 4: Accumulate digit count, digit sum, reverse and Armstrong sum.
+  Step 5: Compare reverse == n (palindrome) and armstrong_sum == n.
+  Step 6: Use for-else with break to test for a prime number.
+  Step 7: Ask to continue and break when the answer is 'n'.
+
+CODE:
+  ----------------------------------------------------------------------------
+    while True:
+        text = input("\nEnter a positive integer: ")
+        if not text.isdigit() or int(text) == 0:
+            print("Invalid input! Enter a positive whole number.")
+            continue
+
+        n = int(text)
+        digit_count = len(text)
+
+        temp = n
+        digit_sum = 0
+        reverse = 0
+        armstrong_sum = 0
+        while temp > 0:
+            digit = temp % 10
+            digit_sum += digit
+            reverse = reverse * 10 + digit
+            armstrong_sum += digit ** digit_count
+            temp //= 10
+
+        if n < 2:
+            is_prime = False
+        else:
+            is_prime = True
+            for d in range(2, int(n ** 0.5) + 1):
+                if n % d == 0:
+                    is_prime = False
+                    break
+
+        print(f"Number            : {n}")
+        print(f"Number of digits  : {digit_count}")
+        print(f"Sum of digits     : {digit_sum}")
+        print(f"Reverse           : {reverse}")
+        print(f"Even / Odd        : {'Even' if n % 2 == 0 else 'Odd'}")
+        print(f"Palindrome        : {'Yes' if reverse == n else 'No'}")
+        print(f"Armstrong number  : {'Yes' if armstrong_sum == n else 'No'}")
+        print(f"Prime number      : {'Yes' if is_prime else 'No'}")
+
+        again = input("\nAnalyze another number? (y/n): ")
+        if again.lower() != "y":
+            print("Thank you!")
+            break
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  '153', 'y', '-5', 'y', '131', 'n'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+
+    Enter a positive integer: 153
+    Number            : 153
+    Number of digits  : 3
+    Sum of digits     : 9
+    Reverse           : 351
+    Even / Odd        : Odd
+    Palindrome        : No
+    Armstrong number  : Yes
+    Prime number      : No
+
+    Analyze another number? (y/n): y
+
+    Enter a positive integer: -5
+    Invalid input! Enter a positive whole number.
+
+    Enter a positive integer: y
+    Invalid input! Enter a positive whole number.
+
+    Enter a positive integer: 131
+    Number            : 131
+    Number of digits  : 3
+    Sum of digits     : 5
+    Reverse           : 131
+    Even / Odd        : Odd
+    Palindrome        : Yes
+    Armstrong number  : No
+    Prime number      : Yes
+
+    Analyze another number? (y/n): n
+    Thank you!
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Also print all factors of the number using a for loop.
+  Extra 2: Print whether the number is a perfect number.
+  Extra 3: Show the first N Fibonacci numbers if the user types N.
+
+
+==============================================================================
+CASE 8: MINI QUIZ GAME (FINAL MINI PROJECT)
+==============================================================================
+
+SCENARIO:
+  Build a 3-question quiz. Each question has three options (a, b, c). The
+  player gets 1 mark for each right answer. At the end the program shows the
+  score, percentage and a message based on the score. Invalid options must be
+  asked again.
+
+CONCEPTS USED:
+  * Unit 1: variables, constants, string methods, f-strings, operators
+  * Unit 2: for loop with range(), match, while True validation, if-elif
+
+QUESTIONS TO THINK ABOUT:
+  Q1. How does match select the question for each loop round?
+  Q2. How is the answer validated until it is a, b or c?
+  Q3. How is the final message chosen?
+  Q4. How would you add more questions?
+
+STEPS (ALGORITHM):
+  Step 1: Set TOTAL_QUESTIONS = 3 and score = 0.
+  Step 2: Use 'for q in range(1, 4)' to loop over questions.
+  Step 3: Use match q to store the question text and correct answer.
+  Step 4: Use 'while True' to keep asking until the option is a, b or c.
+  Step 5: Compare with the correct answer; update the score.
+  Step 6: After the loop calculate the percentage.
+  Step 7: Use if-elif-else to print a message for the score.
+
+CODE:
+  ----------------------------------------------------------------------------
+    TOTAL_QUESTIONS = 3
+    score = 0
+
+    print("=== PYTHON MINI QUIZ ===")
+
+    for q in range(1, TOTAL_QUESTIONS + 1):
+        match q:
+            case 1:
+                question = "Who created Python?\n  a) Dennis Ritchie  b) Guido van Rossum  c) James Gosling"
+                correct = "b"
+            case 2:
+                question = "Which symbol starts a comment in Python?\n  a) //  b) --  c) #"
+                correct = "c"
+            case 3:
+                question = "What is the value of 7 // 2 ?\n  a) 3  b) 3.5  c) 4"
+                correct = "a"
+
+        print(f"\nQ{q}. {question}")
+
+        while True:
+            answer = input("Your answer (a/b/c): ").strip().lower()
+            if answer in ("a", "b", "c"):
+                break
+            print("Please enter only a, b or c.")
+
+        if answer == correct:
+            print("Correct! +1")
+            score += 1
+        else:
+            print(f"Wrong. The correct answer is '{correct}'.")
+
+    percentage = score / TOTAL_QUESTIONS * 100
+    print("\n" + "=" * 26)
+    print(f"Score      : {score} / {TOTAL_QUESTIONS}")
+    print(f"Percentage : {percentage:.1f}%")
+
+    if score == TOTAL_QUESTIONS:
+        print("Excellent! Perfect score.")
+    elif score >= 2:
+        print("Good job! Keep practising.")
+    else:
+        print("Please revise the chapter and try again.")
+    print("=" * 26)
+  ----------------------------------------------------------------------------
+
+INPUTS USED IN THE SAMPLE RUN (in order):
+  'b', 'x', 'a', 'a'
+
+OUTPUT:
+  ----------------------------------------------------------------------------
+    === PYTHON MINI QUIZ ===
+
+    Q1. Who created Python?
+      a) Dennis Ritchie  b) Guido van Rossum  c) James Gosling
+    Your answer (a/b/c): b
+    Correct! +1
+
+    Q2. Which symbol starts a comment in Python?
+      a) //  b) --  c) #
+    Your answer (a/b/c): x
+    Please enter only a, b or c.
+    Your answer (a/b/c): a
+    Wrong. The correct answer is 'c'.
+
+    Q3. What is the value of 7 // 2 ?
+      a) 3  b) 3.5  c) 4
+    Your answer (a/b/c): a
+    Correct! +1
+
+    ==========================
+    Score      : 2 / 3
+    Percentage : 66.7%
+    Good job! Keep practising.
+    ==========================
+  ----------------------------------------------------------------------------
+
+EXTRA PRACTICE:
+  Extra 1: Add 2 more questions (cases 4 and 5) and update TOTAL_QUESTIONS.
+  Extra 2: Give 10 marks for each question and show the total out of 50.
+  Extra 3: Allow a second chance for a wrong answer with half marks.
+
+==============================================================================
+               END OF FILE - Keep practising and happy coding!                
+==============================================================================
